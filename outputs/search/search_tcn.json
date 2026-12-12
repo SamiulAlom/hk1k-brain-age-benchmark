@@ -1,0 +1,424 @@
+{
+  "notebook": "06d_hk1k_search_tcn_T4.ipynb",
+  "shard": "tcn",
+  "arms_registered": [
+    "A6"
+  ],
+  "run_utc": "2026-12-01T19:40:02.813358+00:00",
+  "plan_sha256_expected": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "status": "COMPLETE",
+  "arms": {
+    "A6": {
+      "trials": {
+        "tcn-01": {
+          "mae": 0.5716221135239523,
+          "best_pass": 24,
+          "passes_run": 29,
+          "curve": [
+            1.0086612822610634,
+            0.760617940576517,
+            0.7125044819816913,
+            0.8334811622771425,
+            0.7482333517717048,
+            0.8167014933153167,
+            0.7014469509960418,
+            0.7430546487745463,
+            0.6795911006152848,
+            0.8020881233818922,
+            0.6245551056564357,
+            0.6218493121232437,
+            0.7132984629581931,
+            0.6182363679304538,
+            0.6591030757906315,
+            0.6322389233833082,
+            0.6577789632935999,
+            0.5844805619823839,
+            0.5827139671055893,
+            0.5784945004523974,
+            0.5738675160311288,
+            0.5860976956829368,
+            0.5919610268021684,
+            0.5716221135239523,
+            0.5778997964183981,
+            0.595430473865081,
+            0.5842476099364278,
+            0.5721452333087386,
+            0.5838455467176996
+          ],
+          "seconds": 390.1736346130001,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-02": {
+          "mae": 0.7159964630322576,
+          "best_pass": 7,
+          "passes_run": 12,
+          "curve": [
+            1.9684331725420323,
+            0.8984761836208887,
+            0.8546825171064266,
+            1.3873628815965924,
+            1.2190765316219008,
+            0.7413075872724655,
+            0.7159964630322576,
+            0.8184094214033484,
+            0.8932894292086316,
+            0.8697749014978843,
+            0.8657153482421437,
+            0.7273038915721008
+          ],
+          "seconds": 159.81107250199966,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-03": {
+          "mae": 0.5839293061534172,
+          "best_pass": 7,
+          "passes_run": 12,
+          "curve": [
+            0.9899529240758502,
+            0.788374371216102,
+            0.7361622355744897,
+            0.984954124946742,
+            0.7131997563306166,
+            0.7706059415494708,
+            0.5839293061534172,
+            0.6341673455180095,
+            0.7746947211224393,
+            0.6824323976031975,
+            0.6004183048800597,
+            0.6380850296501708
+          ],
+          "seconds": 158.05920707199994,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-04": {
+          "mae": 0.608515799217489,
+          "best_pass": 16,
+          "passes_run": 21,
+          "curve": [
+            1.3139424684433127,
+            1.2990271598063492,
+            0.8044211882811662,
+            1.1860694044120677,
+            0.8518844548987177,
+            0.8039323207392703,
+            0.7093885509210217,
+            1.026854198870674,
+            0.7456918926233588,
+            0.8195221248457447,
+            0.7014218338398035,
+            0.672154041241453,
+            0.8334079193898584,
+            0.696755386169339,
+            0.6696491241743577,
+            0.608515799217489,
+            0.8034710167589951,
+            0.7490873175551295,
+            0.6204443337040825,
+            0.6916029493551606,
+            0.78554078047912
+          ],
+          "seconds": 278.6008026889999,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-05": {
+          "mae": 0.6016009322745195,
+          "best_pass": 10,
+          "passes_run": 15,
+          "curve": [
+            1.1958351302448236,
+            0.86493122679158,
+            0.9649893483164934,
+            0.7342707485880281,
+            1.1247471959256645,
+            0.6326411965738242,
+            0.889021824946619,
+            0.6935584249391837,
+            0.7155492966511975,
+            0.6016009322745195,
+            0.7376581394221593,
+            0.6722611037474422,
+            0.60607330020467,
+            0.6687228748631675,
+            0.6342312395678481
+          ],
+          "seconds": 165.76088508700013,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-06": {
+          "mae": 0.7363821392612262,
+          "best_pass": 7,
+          "passes_run": 12,
+          "curve": [
+            0.9570462099301393,
+            0.948274856764655,
+            0.9360648451843759,
+            1.1513309134506033,
+            0.8492591125131637,
+            1.12486092274984,
+            0.7363821392612262,
+            0.9974922396939819,
+            0.9518745037571062,
+            0.7381516642713348,
+            0.8162069340414569,
+            0.9110378315892262
+          ],
+          "seconds": 185.5280193069998,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-07": {
+          "mae": 0.6453651372377381,
+          "best_pass": 7,
+          "passes_run": 12,
+          "curve": [
+            1.4959252515723849,
+            0.7943577530213011,
+            0.8190160432193735,
+            0.8955457293923105,
+            0.8013489881950264,
+            0.7056211431878325,
+            0.6453651372377381,
+            0.6683408734388903,
+            0.6751590110359591,
+            0.6833497583273415,
+            0.6618342260810821,
+            0.6670754422693247
+          ],
+          "seconds": 187.65447938299985,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-08": {
+          "mae": 0.6413457303986053,
+          "best_pass": 15,
+          "passes_run": 20,
+          "curve": [
+            1.0129692404775372,
+            0.8287835152993794,
+            0.8504678850367675,
+            0.9604602495916867,
+            0.9818419129235667,
+            0.9821054157514771,
+            0.8126471365483376,
+            0.7095553208246608,
+            0.7453943432074653,
+            0.700412441725515,
+            0.7316810059192488,
+            0.6952643832134493,
+            0.7399813524775923,
+            0.6878101584207569,
+            0.6413457303986053,
+            0.7513960371622689,
+            0.8050045313165435,
+            0.7895524614482462,
+            0.6992330548096909,
+            0.7777646854306445
+          ],
+          "seconds": 311.0508476670002,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-09": {
+          "mae": 0.8469616448632074,
+          "best_pass": 3,
+          "passes_run": 8,
+          "curve": [
+            0.9182844868594019,
+            1.001294666352578,
+            0.8469616448632074,
+            0.9749469828946771,
+            0.8962976277299489,
+            1.0555878902420732,
+            0.9561508821446059,
+            0.8646191501809767
+          ],
+          "seconds": 87.56042719699963,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-10": {
+          "mae": 0.7722152305367823,
+          "best_pass": 8,
+          "passes_run": 13,
+          "curve": [
+            1.3097272272381264,
+            0.8382159934442286,
+            0.8067262287065063,
+            1.0199193440074787,
+            0.8516096782431459,
+            0.9446849868071857,
+            0.7762541221262226,
+            0.7722152305367823,
+            0.8560450951509279,
+            0.8278742560320548,
+            0.8361003415474103,
+            0.9981154725831515,
+            0.8265995540463281
+          ],
+          "seconds": 142.85889850500007,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-11": {
+          "mae": 0.6616491431212138,
+          "best_pass": 10,
+          "passes_run": 15,
+          "curve": [
+            1.0705675577047218,
+            0.8246698018197097,
+            0.8997717250090284,
+            0.7577191575582629,
+            0.697284768495792,
+            0.751116479395547,
+            0.8803989014246457,
+            0.7733164767105889,
+            0.7189741948171855,
+            0.6616491431212138,
+            0.6669650329698259,
+            0.7049519602455031,
+            0.6701837798544721,
+            0.7846580783599013,
+            0.7245083948192392
+          ],
+          "seconds": 164.0340420829998,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        },
+        "tcn-12": {
+          "mae": 0.5873675861765627,
+          "best_pass": 24,
+          "passes_run": 29,
+          "curve": [
+            0.9872738027369313,
+            0.8954348858016652,
+            0.8688275567857918,
+            0.9342519013940737,
+            0.7847885018129899,
+            0.7960604545972135,
+            0.7043263671657438,
+            0.7866535616419289,
+            0.8644752203696244,
+            0.6724151213063154,
+            0.6826700828665326,
+            0.64710520953803,
+            0.7743089039480745,
+            0.6507101572390346,
+            0.6335108957947481,
+            0.6268541158887079,
+            0.7103823558471339,
+            0.626454045998014,
+            0.6210617385920174,
+            0.6267045980025137,
+            0.7139585582782572,
+            0.6048403493673757,
+            0.6508211665103825,
+            0.5873675861765627,
+            0.6146918836183356,
+            0.6090740133461601,
+            0.5947048189275898,
+            0.6098892323894609,
+            0.6009214471211332
+          ],
+          "seconds": 316.9098487700003,
+          "best_at_cap": false,
+          "ran_to_cap": false
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": {
+        "braindecode": "2.1.0",
+        "licence": "bsd-3-clause (verified in step 1)"
+      },
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "tcn-01",
+      "selected_mae": 0.5716221135239523,
+      "selected_pass": 24,
+      "selected_digest": "88b971cb591ed4feb518a574335b54dc2559f7a45ba596689737e733dd5e9cb6",
+      "handoff_sha256": "40cd879d4491b76d482a5aee21dff5670ba60bde8659705811117527ced77a7c"
+    }
+  },
+  "resumed_trials": [],
+  "implementation": "nb06-v15",
+  "implementation_notes": [
+    "Recipe search per analysis_plan.md 6.3 on fold 0 (124 children), training on Dev folds 1-4, seed 0; trial rows from design/freeze/trial_rows.json (hash checked).",
+    "Neural trials: the full fold-0 vector (fallbacks included) is scored after every pass; earliest minimum kept; stop after 5 passes without strict improvement or at the cap (30; 3 for A7); linear warm-up then cosine over ceil(n/batch) x cap updates incl. the partial batch (pure cosine for A6).",
+    "ECG arms trained on ECG-usable training children; unusable ECG at scoring -> mean age of all 495 training children (A2, A8, A8-Seq), the settled A1 twin (A3-G/L), the settled A5 winner from 06b (A9). No clean EEG -> training mean for EEG-dependent arms.",
+    "A8: residual CNN (7 blocks) on 30-s ECG epochs at 125 Hz in mV. A8-Seq: packed BiLSTM over a 4-block CNN on 4-Hz RR tachograms (s) of the same clean epochs (design v3: tachogram input). A9: residual CNN on 19 channels (18 bipolar uV + ECG at 64 Hz scaled to the EEG's training median epoch SD), batch 64, median over epochs (frozen recipe).",
+    "Sequence models encode valid epochs only and use packed sequences, so padding never enters BatchNorm or the LSTM.",
+    "Fail fast (decision 016): no retries. Any error, or a saved trial that is refused or corrupt, stops the shard; it is rerun from scratch (or resumed when its saved trials are valid). Documented row failures (6.3): non-finite model outputs, saved as failure records. A lost runtime refits the rows started after the last checkpoint copy (identical settings; the time counts against the compute budget).",
+    "Pinned: CBraMod code b9e9610 + HF revision 500543c + weights SHA-256; LaBraM c431221 with blob check; braindecode 2.1.0.",
+    "Fold-0 numbers are recipe-selection data only (6.3)."
+  ],
+  "errors": [],
+  "smoke_test": false,
+  "disk": {
+    "before extraction (5.56 GB of selected members + 1 GB)": 246384214016,
+    "before cache": 240771448832,
+    "before consolidation (1.21 GB + 2 GB for weights and temporaries)": 239490711552
+  },
+  "env": {
+    "python": "3.13.16",
+    "cpus": 2,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "elapsed_s": 5069.9,
+  "frozen": {
+    "plan": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+    "trial_rows": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+    "manifest_commit": "846f56636b8224addcf0162972edc5aad2ac8384",
+    "frozen_utc": "2026-12-01T11:49:37Z"
+  },
+  "plan_sha256_found": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "split_check": {
+    "recomputed_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "prior_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "match": true
+  },
+  "cache": {
+    "subjects": 619,
+    "clean_epochs": 17483,
+    "subjects_without_clean_epochs": [],
+    "seconds": 242.49663424491882
+  },
+  "n_train": 495,
+  "n_fold0": 124,
+  "ecg_unusable": {
+    "train": 17,
+    "fold0": 4
+  },
+  "no_clean_eeg": {
+    "train": 0,
+    "fold0": 0
+  },
+  "self_tests": {
+    "lr_warm_end": 1.0,
+    "lr_last": 0.0,
+    "padding_delta": 0.0,
+    "sched_steps_after_overflow": 0,
+    "trainer_120_plus_4": "pass"
+  },
+  "fallback_counts_fold0": {
+    "n_fold0": 124,
+    "A6": {
+      "training_mean": 0
+    }
+  },
+  "A6_source": "braindecode 2.1.0 (pinned) BDTCN, 53 filters, kernel 9 (authors' code values); blocks, dropout, lr, wd, target per row",
+  "arm_status": {
+    "A6": "COMPLETE"
+  }
+}

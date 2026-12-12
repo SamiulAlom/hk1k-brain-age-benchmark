@@ -1,0 +1,271 @@
+{
+  "notebook": "06f_hk1k_search_labram_T4.ipynb",
+  "shard": "labram",
+  "arms_registered": [
+    "A7-LaBraM-ft"
+  ],
+  "run_utc": "2026-12-01T23:09:08.794176+00:00",
+  "plan_sha256_expected": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "status": "COMPLETE",
+  "arms": {
+    "A7-LaBraM-ft": {
+      "trials": {
+        "fm_finetune-01": {
+          "mae": 0.4687954430211694,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.5973866735040323,
+            0.48401330601562503,
+            0.4687954430211694
+          ],
+          "seconds": 611.3467994859998,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-02": {
+          "mae": 0.5204064065899697,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.6669243033155243,
+            0.5403079412963708,
+            0.5204064065899697
+          ],
+          "seconds": 416.55449125099994,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-03": {
+          "mae": 0.530554048250504,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.6421869761048387,
+            0.6053790383820564,
+            0.530554048250504
+          ],
+          "seconds": 589.5741095400003,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-04": {
+          "mae": 0.544258258717994,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.9093835484361139,
+            0.5744982874776965,
+            0.544258258717994
+          ],
+          "seconds": 416.4994518750009,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-05": {
+          "mae": 0.5747865766325604,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.6988220362578126,
+            0.7619188539036039,
+            0.5747865766325604
+          ],
+          "seconds": 416.3699207920008,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-06": {
+          "mae": 0.5409917558855848,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.8132201638331653,
+            0.5841767398877268,
+            0.5409917558855848
+          ],
+          "seconds": 590.3138059909998,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-07": {
+          "mae": 0.5317841733215726,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.6763323963684476,
+            0.555974735142137,
+            0.5317841733215726
+          ],
+          "seconds": 416.8552007899998,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-08": {
+          "mae": 0.5326445209410282,
+          "best_pass": 2,
+          "passes_run": 3,
+          "curve": [
+            0.7492377507671372,
+            0.5326445209410282,
+            0.5342430444027217
+          ],
+          "seconds": 591.5501613880006,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-09": {
+          "mae": 0.5359447717386594,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.774045620015121,
+            0.5482999169007056,
+            0.5359447717386594
+          ],
+          "seconds": 590.7745713860004,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-10": {
+          "mae": 0.4970507036330645,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.7150295300957662,
+            0.5171394950110887,
+            0.4970507036330645
+          ],
+          "seconds": 416.3311979070004,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-11": {
+          "mae": 0.478498995437248,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.6437397200856856,
+            0.5259606282893146,
+            0.478498995437248
+          ],
+          "seconds": 590.5723452320008,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-12": {
+          "mae": 0.46418817806527224,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.6581138179553931,
+            0.5119327558220766,
+            0.46418817806527224
+          ],
+          "seconds": 589.0578066809994,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": {
+        "code_licence": "mit",
+        "commit": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+        "weights_blob": "221148b5af403e9178629bb61e94b2e7d89ef172",
+        "weights_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c"
+      },
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "fm_finetune-12",
+      "selected_mae": 0.46418817806527224,
+      "selected_pass": 3,
+      "selected_digest": "0b1285305f32f6912a9ed2a84edc0bec914e2c6acd11a6bab2a71165aee44939",
+      "handoff_sha256": "16ab680b2f31978f1e358d43f7684ef469fa909153a68a2adadd7756ddc8165f"
+    }
+  },
+  "resumed_trials": [],
+  "implementation": "nb06-v15",
+  "implementation_notes": [
+    "Recipe search per analysis_plan.md 6.3 on fold 0 (124 children), training on Dev folds 1-4, seed 0; trial rows from design/freeze/trial_rows.json (hash checked).",
+    "Neural trials: the full fold-0 vector (fallbacks included) is scored after every pass; earliest minimum kept; stop after 5 passes without strict improvement or at the cap (30; 3 for A7); linear warm-up then cosine over ceil(n/batch) x cap updates incl. the partial batch (pure cosine for A6).",
+    "ECG arms trained on ECG-usable training children; unusable ECG at scoring -> mean age of all 495 training children (A2, A8, A8-Seq), the settled A1 twin (A3-G/L), the settled A5 winner from 06b (A9). No clean EEG -> training mean for EEG-dependent arms.",
+    "A8: residual CNN (7 blocks) on 30-s ECG epochs at 125 Hz in mV. A8-Seq: packed BiLSTM over a 4-block CNN on 4-Hz RR tachograms (s) of the same clean epochs (design v3: tachogram input). A9: residual CNN on 19 channels (18 bipolar uV + ECG at 64 Hz scaled to the EEG's training median epoch SD), batch 64, median over epochs (frozen recipe).",
+    "Sequence models encode valid epochs only and use packed sequences, so padding never enters BatchNorm or the LSTM.",
+    "Fail fast (decision 016): no retries. Any error, or a saved trial that is refused or corrupt, stops the shard; it is rerun from scratch (or resumed when its saved trials are valid). Documented row failures (6.3): non-finite model outputs, saved as failure records. A lost runtime refits the rows started after the last checkpoint copy (identical settings; the time counts against the compute budget).",
+    "Pinned: CBraMod code b9e9610 + HF revision 500543c + weights SHA-256; LaBraM c431221 with blob check; braindecode 2.1.0.",
+    "Fold-0 numbers are recipe-selection data only (6.3)."
+  ],
+  "errors": [],
+  "smoke_test": false,
+  "disk": {
+    "before extraction (5.56 GB of selected members + 1 GB)": 246384205824,
+    "before cache": 240771420160,
+    "before consolidation (3.99 GB + 2 GB for weights and temporaries)": 236550426624
+  },
+  "env": {
+    "python": "3.13.16",
+    "cpus": 2,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "elapsed_s": 8908.5,
+  "frozen": {
+    "plan": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+    "trial_rows": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+    "manifest_commit": "846f56636b8224addcf0162972edc5aad2ac8384",
+    "frozen_utc": "2026-12-01T11:49:37Z"
+  },
+  "plan_sha256_found": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "split_check": {
+    "recomputed_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "prior_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "match": true
+  },
+  "cache": {
+    "subjects": 619,
+    "clean_epochs": 17483,
+    "subjects_without_clean_epochs": [],
+    "seconds": 448.6908555030823
+  },
+  "n_train": 495,
+  "n_fold0": 124,
+  "ecg_unusable": {
+    "train": 17,
+    "fold0": 4
+  },
+  "no_clean_eeg": {
+    "train": 0,
+    "fold0": 0
+  },
+  "self_tests": {
+    "lr_warm_end": 1.0,
+    "lr_last": 0.0,
+    "padding_delta": 0.0,
+    "sched_steps_after_overflow": 0,
+    "trainer_120_plus_4": "pass"
+  },
+  "fallback_counts_fold0": {
+    "n_fold0": 124,
+    "A7-LaBraM-ft": {
+      "training_mean": 0
+    }
+  },
+  "foundation_models": {
+    "LaBraM": {
+      "code_licence": "mit",
+      "commit": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "weights_blob": "221148b5af403e9178629bb61e94b2e7d89ef172",
+      "weights_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c"
+    }
+  },
+  "arm_status": {
+    "A7-LaBraM-ft": "COMPLETE"
+  }
+}

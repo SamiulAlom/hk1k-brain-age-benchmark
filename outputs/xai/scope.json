@@ -1,0 +1,28 @@
+{
+  "scope": "restricted",
+  "restricted": true,
+  "remaining_seconds": 16363.116962887001,
+  "estimated_seconds": {
+    "full": 164423.42708563642,
+    "restricted": 11495.711790862239
+  },
+  "pilot_rates": {
+    "A4b": {
+      "ig_seconds_per_epoch": 0.23732283737496118,
+      "deletion_seconds_per_epoch": 0.0020197136875026445
+    },
+    "A7-LaBraM-ft": {
+      "ig_seconds_per_epoch": 3.808005912249996,
+      "deletion_seconds_per_epoch": 0.029423593218751876
+    },
+    "A1-G": {
+      "seconds_per_permutation": 0.17856608500005677
+    },
+    "A3-G": {
+      "seconds_per_permutation": 0.41371450899987394
+    }
+  },
+  "clean_epochs": 11719,
+  "assumed_units_per_hour": 1.8,
+  "reserve_seconds": 180
+}

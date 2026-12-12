@@ -1,0 +1,791 @@
+{
+  "notebook": "06a_hk1k_search_feat_CPU.ipynb",
+  "shard": "feat",
+  "arms_registered": [
+    "A1-G",
+    "A1-L",
+    "A2",
+    "A3-G",
+    "A3-L"
+  ],
+  "run_utc": "2026-12-04T00:43:25.749074+00:00",
+  "plan_sha256_expected": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "status": "COMPLETE",
+  "arms": {
+    "A1-G": {
+      "trials": {
+        "gpr-01": {
+          "mae": 0.7544791811938373,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 10.317732686,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-02": {
+          "mae": 0.9868810429284406,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 5132.197655726999,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-03": {
+          "mae": 0.6753153607209922,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 7753.391570038999,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-04": {
+          "mae": 0.7480044303092491,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 14.75882759399974,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-05": {
+          "mae": 0.7253818667042249,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 13.650628787999722,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-06": {
+          "mae": 0.7897434287123924,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 6702.491385681999,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-07": {
+          "mae": 0.7222170962580787,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 10.081872193999516,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-08": {
+          "mae": 0.7103018256196654,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 10.738559679999526,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-09": {
+          "mae": 0.8546316019739524,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 8288.413730647,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-10": {
+          "mae": 0.6704416191846087,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 4838.475793078,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-11": {
+          "mae": 0.8041861827342672,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 7133.9853364049995,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-12": {
+          "mae": 0.746935753975659,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 11.136994319998848,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": null,
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "gpr-10",
+      "selected_mae": 0.6704416191846087,
+      "selected_pass": null,
+      "selected_digest": "b3d846620c73d4ca89d15cfb65768b792f61e9d4b59b271104cc172d14d2e318",
+      "handoff_sha256": "670ca2d5e97738c56c0d7b6eb70fc5a12a384f081fea34f594b13f29823a40db"
+    },
+    "A1-L": {
+      "trials": {
+        "lgbm-01": {
+          "mae": 0.6025621429550929,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 6.01839077799923,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-02": {
+          "mae": 0.6261848879907551,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.738102639999852,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-03": {
+          "mae": 0.6235872857081962,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 2.16854321000028,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-04": {
+          "mae": 0.598613502540641,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 12.247275247999823,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-05": {
+          "mae": 0.6049922780562736,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.228277487000014,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-06": {
+          "mae": 0.5940663107638667,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 13.016383604000112,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-07": {
+          "mae": 0.619080605079108,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 18.18840264499977,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-08": {
+          "mae": 0.6184642199113555,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 6.291880650999701,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-09": {
+          "mae": 0.5991995341354112,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.279394682000202,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-10": {
+          "mae": 0.6144783087487893,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 2.616296708999471,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-11": {
+          "mae": 0.6269215390794505,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 6.2435305479993986,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-12": {
+          "mae": 0.5810302723394468,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 13.954774762000852,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": null,
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "lgbm-12",
+      "selected_mae": 0.5810302723394468,
+      "selected_pass": null,
+      "selected_digest": "f3baa2e04a04a4d39cd2f9637bb5d9fbbf73ba49c6cd0a52f7c339fd41259284",
+      "handoff_sha256": "4e8cb2c0991c5588278c4cdbee7d7d8493feb85734bfafe03f376d01002837ac"
+    },
+    "A2": {
+      "trials": {
+        "gpr-01": {
+          "mae": 1.4360696864906215,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 4.065114003999952,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-02": {
+          "mae": 1.3013763808209942,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 200.3904445039998,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-03": {
+          "mae": 1.2123344052250407,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 172.594412122,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-04": {
+          "mae": 1.4440472431849551,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 5.958202701998744,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-05": {
+          "mae": 1.3009029396107854,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 5.27485550900019,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-06": {
+          "mae": 1.205388704793556,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 199.02752098999918,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-07": {
+          "mae": 1.3091953801385205,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.8255986380008835,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-08": {
+          "mae": 1.2996412169567748,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 2.634177797999655,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-09": {
+          "mae": 1.2937609083859107,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 220.93962500599991,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-10": {
+          "mae": 1.3230292683574616,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 227.91890691300068,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-11": {
+          "mae": 1.2242609636275525,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 202.16915382799925,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-12": {
+          "mae": 1.437266793607216,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 5.0346226260007825,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": null,
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "gpr-06",
+      "selected_mae": 1.205388704793556,
+      "selected_pass": null,
+      "selected_digest": "bc904d0b88e2a93e63fac32340dbddb5cc6a4421dd37804d9d7369ebc91fdb3f",
+      "handoff_sha256": "bde1fea9d42073548ebb318a46c4d0e945fd69d7a1b0ec42c7987f66d98da0b7"
+    },
+    "A3-G": {
+      "trials": {
+        "gpr-01": {
+          "mae": 0.7070582004046376,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 11.185455205000835,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-02": {
+          "mae": 0.7956230737107708,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 7868.082834077999,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-03": {
+          "mae": 0.6440674855032393,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 6953.879771661999,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-04": {
+          "mae": 0.6999159453577775,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 9.297833627000728,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-05": {
+          "mae": 0.6558659034280185,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 10.006126870001026,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-06": {
+          "mae": 0.7795774842988418,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 9361.525721631,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-07": {
+          "mae": 0.6568640185115763,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 10.061247820000062,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-08": {
+          "mae": 0.6456473109220807,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 10.834527322998838,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-09": {
+          "mae": 0.759159077304085,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 4423.964715838,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-10": {
+          "mae": 0.6514189321680663,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 1809.3749516990006,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-11": {
+          "mae": 0.8110643802780428,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 11142.238717669,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "gpr-12": {
+          "mae": 0.7041576323933664,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 8.037149218000195,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": {
+        "arm": "A1-G",
+        "row": "gpr-10",
+        "pass": null,
+        "digest": "b3d846620c73d4ca89d15cfb65768b792f61e9d4b59b271104cc172d14d2e318"
+      },
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "gpr-03",
+      "selected_mae": 0.6440674855032393,
+      "selected_pass": null,
+      "selected_digest": "cb2b0e7090a2002239843751a204accff7f0dbd96b2727dd30a7bab8a00712df",
+      "handoff_sha256": "a3c550aeb7fc5c640ef9c4775b1707682beef853cb61b5ea1f1c9777125a09b5"
+    },
+    "A3-L": {
+      "trials": {
+        "lgbm-01": {
+          "mae": 0.5803596837476032,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 8.260806604999743,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-02": {
+          "mae": 0.5599214380302553,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 1.0836935360002826,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-03": {
+          "mae": 0.553815660567013,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 1.5885141620001377,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-04": {
+          "mae": 0.5661090044247309,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 12.603343922999557,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-05": {
+          "mae": 0.5639557351573977,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.2764796119990933,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-06": {
+          "mae": 0.58301214385105,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 12.902412422999987,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-07": {
+          "mae": 0.615846103080567,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 20.55453896400104,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-08": {
+          "mae": 0.6017069257191555,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.9580029750013637,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-09": {
+          "mae": 0.5804985662690074,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.3696521000001667,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-10": {
+          "mae": 0.5867334334043717,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 4.986683781999091,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-11": {
+          "mae": 0.627850683950965,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 3.8252409670003544,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        },
+        "lgbm-12": {
+          "mae": 0.60732229007867,
+          "best_pass": null,
+          "passes_run": null,
+          "curve": null,
+          "seconds": 13.931371687000137,
+          "best_at_cap": null,
+          "ran_to_cap": null
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": {
+        "arm": "A1-L",
+        "row": "lgbm-12",
+        "pass": null,
+        "digest": "f3baa2e04a04a4d39cd2f9637bb5d9fbbf73ba49c6cd0a52f7c339fd41259284"
+      },
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "lgbm-03",
+      "selected_mae": 0.553815660567013,
+      "selected_pass": null,
+      "selected_digest": "94b76a5764df6b086327daf29457b32f9d80568d31d50a505753841f85dca111",
+      "handoff_sha256": "1d3233453f5b83da0c93ae7978b646f8b3adf35610a7221280cfc7c691cdd272"
+    }
+  },
+  "resumed_trials": [
+    "A1-G__gpr-01",
+    "A1-G__gpr-02",
+    "A1-G__gpr-03",
+    "A1-G__gpr-04",
+    "A1-G__gpr-05",
+    "A1-G__gpr-06",
+    "A1-G__gpr-07",
+    "A1-G__gpr-08",
+    "A1-G__gpr-09",
+    "A1-G__gpr-10",
+    "A1-G__gpr-11",
+    "A1-G__gpr-12",
+    "A1-L__lgbm-01",
+    "A1-L__lgbm-02",
+    "A1-L__lgbm-03",
+    "A1-L__lgbm-04",
+    "A1-L__lgbm-05",
+    "A1-L__lgbm-06",
+    "A1-L__lgbm-07",
+    "A1-L__lgbm-08",
+    "A1-L__lgbm-09",
+    "A1-L__lgbm-10",
+    "A1-L__lgbm-11",
+    "A1-L__lgbm-12",
+    "A2__gpr-01",
+    "A2__gpr-02",
+    "A2__gpr-03",
+    "A2__gpr-04",
+    "A2__gpr-05",
+    "A2__gpr-06",
+    "A2__gpr-07",
+    "A2__gpr-08",
+    "A2__gpr-09",
+    "A2__gpr-10",
+    "A2__gpr-11",
+    "A2__gpr-12",
+    "A3-G__gpr-01",
+    "A3-G__gpr-02",
+    "A3-G__gpr-03",
+    "A3-G__gpr-04",
+    "A3-G__gpr-05",
+    "A3-G__gpr-06",
+    "A3-G__gpr-07",
+    "A3-G__gpr-08",
+    "A3-G__gpr-09",
+    "A3-G__gpr-10",
+    "A3-G__gpr-12",
+    "A3-L__lgbm-01",
+    "A3-L__lgbm-02",
+    "A3-L__lgbm-03",
+    "A3-L__lgbm-04",
+    "A3-L__lgbm-05",
+    "A3-L__lgbm-06",
+    "A3-L__lgbm-07",
+    "A3-L__lgbm-08",
+    "A3-L__lgbm-09",
+    "A3-L__lgbm-10",
+    "A3-L__lgbm-11",
+    "A3-L__lgbm-12"
+  ],
+  "implementation": "nb06-v15",
+  "scheduler": "v17: per-cost-class budget estimate; unseen class in an arm uses the same class from earlier arms of the shard",
+  "implementation_notes": [
+    "Recipe search per analysis_plan.md 6.3 on fold 0 (124 children), training on Dev folds 1-4, seed 0; trial rows from design/freeze/trial_rows.json (hash checked).",
+    "Neural trials: the full fold-0 vector (fallbacks included) is scored after every pass; earliest minimum kept; stop after 5 passes without strict improvement or at the cap (30; 3 for A7); linear warm-up then cosine over ceil(n/batch) x cap updates incl. the partial batch (pure cosine for A6).",
+    "ECG arms trained on ECG-usable training children; unusable ECG at scoring -> mean age of all 495 training children (A2, A8, A8-Seq), the settled A1 twin (A3-G/L), the settled A5 winner from 06b (A9). No clean EEG -> training mean for EEG-dependent arms.",
+    "A8: residual CNN (7 blocks) on 30-s ECG epochs at 125 Hz in mV. A8-Seq: packed BiLSTM over a 4-block CNN on 4-Hz RR tachograms (s) of the same clean epochs (design v3: tachogram input). A9: residual CNN on 19 channels (18 bipolar uV + ECG at 64 Hz scaled to the EEG's training median epoch SD), batch 64, median over epochs (frozen recipe).",
+    "Sequence models encode valid epochs only and use packed sequences, so padding never enters BatchNorm or the LSTM.",
+    "Fail fast (decision 016): no retries. Any error, or a saved trial that is refused or corrupt, stops the shard; it is rerun from scratch (or resumed when its saved trials are valid). Documented row failures (6.3): non-finite model outputs, saved as failure records. A lost runtime refits the rows started after the last checkpoint copy (identical settings; the time counts against the compute budget).",
+    "Pinned: CBraMod code b9e9610 + HF revision 500543c + weights SHA-256; LaBraM c431221 with blob check; braindecode 2.1.0.",
+    "Fold-0 numbers are recipe-selection data only (6.3)."
+  ],
+  "errors": [],
+  "smoke_test": false,
+  "disk": {
+    "before extraction (5.56 GB of selected members + 1 GB)": 235813212160,
+    "before cache": 230200434688,
+    "before consolidation (0.00 GB + 2 GB for weights and temporaries)": 230197846016
+  },
+  "env": {
+    "python": "3.13.18",
+    "cpus": 2,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0"
+  },
+  "elapsed_s": 13497.7,
+  "frozen": {
+    "plan": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+    "trial_rows": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+    "manifest_commit": "846f56636b8224addcf0162972edc5aad2ac8384",
+    "frozen_utc": "2026-12-01T11:49:37Z"
+  },
+  "plan_sha256_found": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "split_check": {
+    "recomputed_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "prior_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "match": true
+  },
+  "cache": {
+    "subjects": 619,
+    "clean_epochs": 17483,
+    "subjects_without_clean_epochs": [],
+    "seconds": 290.77165961265564
+  },
+  "n_train": 495,
+  "n_fold0": 124,
+  "ecg_unusable": {
+    "train": 17,
+    "fold0": 4
+  },
+  "no_clean_eeg": {
+    "train": 0,
+    "fold0": 0
+  },
+  "fallback_counts_fold0": {
+    "n_fold0": 124,
+    "A1-G": {
+      "training_mean": 0
+    },
+    "A1-L": {
+      "training_mean": 0
+    },
+    "A2": {
+      "training_mean": 4
+    },
+    "A3-G": {
+      "training_mean": 0,
+      "A1-G_twin": 4
+    },
+    "A3-L": {
+      "training_mean": 0,
+      "A1-L_twin": 4
+    }
+  },
+  "arm_status": {
+    "A1-G": "COMPLETE",
+    "A1-L": "COMPLETE",
+    "A2": "COMPLETE",
+    "A3-G": "COMPLETE",
+    "A3-L": "COMPLETE"
+  }
+}

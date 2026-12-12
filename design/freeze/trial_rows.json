@@ -1,0 +1,540 @@
+{
+ "families": {
+  "cnn_seq": {
+   "arms": [
+    "A4b",
+    "A5",
+    "A8",
+    "A8-Seq",
+    "A9"
+   ],
+   "cap_passes": 30,
+   "fixed": {
+    "optimizer": "AdamW",
+    "schedule": "linear warm-up 10% then cosine",
+    "loss": "L1 on target scale, inverse-transformed for MAE",
+    "batch": "64 (A5, A8-Seq: 8 sequences of up to 20 epochs)",
+    "aggregation": "median over clean epochs (A4b, A8, A9); sequence head (A5, A8-Seq)",
+    "amp": true
+   },
+   "rows": [
+    {
+     "row": "cnn_seq-01",
+     "lr": 0.001,
+     "weight_decay": 0.01,
+     "augment": "none",
+     "target": "years"
+    },
+    {
+     "row": "cnn_seq-02",
+     "lr": 0.001,
+     "weight_decay": 0.01,
+     "augment": "amp_scale_0.8_1.2+shift_0.5s",
+     "target": "years"
+    },
+    {
+     "row": "cnn_seq-03",
+     "lr": 0.0003,
+     "weight_decay": 0.05,
+     "augment": "none",
+     "target": "years"
+    },
+    {
+     "row": "cnn_seq-04",
+     "lr": 0.003,
+     "weight_decay": 0.05,
+     "augment": "none",
+     "target": "log1p_years"
+    },
+    {
+     "row": "cnn_seq-05",
+     "lr": 0.001,
+     "weight_decay": 0.05,
+     "augment": "none",
+     "target": "log1p_years"
+    },
+    {
+     "row": "cnn_seq-06",
+     "lr": 0.003,
+     "weight_decay": 0.0001,
+     "augment": "none",
+     "target": "years"
+    },
+    {
+     "row": "cnn_seq-07",
+     "lr": 0.001,
+     "weight_decay": 0.01,
+     "augment": "amp_scale_0.8_1.2+shift_0.5s",
+     "target": "log1p_years"
+    },
+    {
+     "row": "cnn_seq-08",
+     "lr": 0.0003,
+     "weight_decay": 0.0001,
+     "augment": "amp_scale_0.8_1.2+shift_0.5s",
+     "target": "log1p_years"
+    },
+    {
+     "row": "cnn_seq-09",
+     "lr": 0.003,
+     "weight_decay": 0.05,
+     "augment": "amp_scale_0.8_1.2+shift_0.5s",
+     "target": "log1p_years"
+    },
+    {
+     "row": "cnn_seq-10",
+     "lr": 0.003,
+     "weight_decay": 0.01,
+     "augment": "amp_scale_0.8_1.2+shift_0.5s",
+     "target": "log1p_years"
+    },
+    {
+     "row": "cnn_seq-11",
+     "lr": 0.0003,
+     "weight_decay": 0.01,
+     "augment": "amp_scale_0.8_1.2+shift_0.5s",
+     "target": "log1p_years"
+    },
+    {
+     "row": "cnn_seq-12",
+     "lr": 0.0003,
+     "weight_decay": 0.0001,
+     "augment": "none",
+     "target": "years"
+    }
+   ]
+  },
+  "tcn": {
+   "arms": [
+    "A6"
+   ],
+   "cap_passes": 30,
+   "fixed": {
+    "model": "braindecode TCN, 53 filters, kernel 9",
+    "optimizer": "AdamW",
+    "schedule": "cosine",
+    "loss": "L1",
+    "batch": 64,
+    "input": "18 derivations, 64 Hz, 30-s clean epochs",
+    "aggregation": "mean over clean epochs (as [5])"
+   },
+   "rows": [
+    {
+     "row": "tcn-01",
+     "lr": 0.000473,
+     "weight_decay": 1e-07,
+     "dropout": 0.0196,
+     "n_blocks": 5,
+     "target": "years"
+    },
+    {
+     "row": "tcn-02",
+     "lr": 0.0002,
+     "weight_decay": 0.01,
+     "dropout": 0.1,
+     "n_blocks": 5,
+     "target": "log1p_years"
+    },
+    {
+     "row": "tcn-03",
+     "lr": 0.001,
+     "weight_decay": 1e-07,
+     "dropout": 0.0196,
+     "n_blocks": 5,
+     "target": "years"
+    },
+    {
+     "row": "tcn-04",
+     "lr": 0.000473,
+     "weight_decay": 0.01,
+     "dropout": 0.2,
+     "n_blocks": 5,
+     "target": "log1p_years"
+    },
+    {
+     "row": "tcn-05",
+     "lr": 0.000473,
+     "weight_decay": 0.0001,
+     "dropout": 0.0196,
+     "n_blocks": 4,
+     "target": "log1p_years"
+    },
+    {
+     "row": "tcn-06",
+     "lr": 0.000473,
+     "weight_decay": 0.0001,
+     "dropout": 0.2,
+     "n_blocks": 6,
+     "target": "years"
+    },
+    {
+     "row": "tcn-07",
+     "lr": 0.0002,
+     "weight_decay": 0.0001,
+     "dropout": 0.0196,
+     "n_blocks": 6,
+     "target": "years"
+    },
+    {
+     "row": "tcn-08",
+     "lr": 0.0002,
+     "weight_decay": 0.0001,
+     "dropout": 0.1,
+     "n_blocks": 6,
+     "target": "years"
+    },
+    {
+     "row": "tcn-09",
+     "lr": 0.000473,
+     "weight_decay": 0.0001,
+     "dropout": 0.2,
+     "n_blocks": 4,
+     "target": "years"
+    },
+    {
+     "row": "tcn-10",
+     "lr": 0.0002,
+     "weight_decay": 1e-07,
+     "dropout": 0.2,
+     "n_blocks": 4,
+     "target": "years"
+    },
+    {
+     "row": "tcn-11",
+     "lr": 0.001,
+     "weight_decay": 0.01,
+     "dropout": 0.1,
+     "n_blocks": 4,
+     "target": "log1p_years"
+    },
+    {
+     "row": "tcn-12",
+     "lr": 0.001,
+     "weight_decay": 0.01,
+     "dropout": 0.1,
+     "n_blocks": 4,
+     "target": "years"
+    }
+   ]
+  },
+  "fm_finetune": {
+   "arms": [
+    "A7-CBraMod-ft",
+    "A7-LaBraM-ft"
+   ],
+   "cap_passes": 3,
+   "fixed": {
+    "optimizer": "AdamW wd 0.05",
+    "schedule": "warm-up then cosine",
+    "loss": "L1 years",
+    "batch": 16,
+    "input": "recorded reference, encoder channel order, 200 Hz, /100 uV",
+    "aggregation": "median over clean epochs"
+   },
+   "rows": [
+    {
+     "row": "fm_finetune-01",
+     "lr": 0.0001,
+     "layer_decay": 1.0,
+     "warmup_share": 0.1,
+     "unfrozen": "all",
+     "head_lr_ratio": 10
+    },
+    {
+     "row": "fm_finetune-02",
+     "lr": 0.0003,
+     "layer_decay": 0.65,
+     "warmup_share": 0.1,
+     "unfrozen": "last_6_layers",
+     "head_lr_ratio": 30
+    },
+    {
+     "row": "fm_finetune-03",
+     "lr": 0.0003,
+     "layer_decay": 0.65,
+     "warmup_share": 0.05,
+     "unfrozen": "all",
+     "head_lr_ratio": 30
+    },
+    {
+     "row": "fm_finetune-04",
+     "lr": 0.0001,
+     "layer_decay": 0.65,
+     "warmup_share": 0.1,
+     "unfrozen": "last_6_layers",
+     "head_lr_ratio": 30
+    },
+    {
+     "row": "fm_finetune-05",
+     "lr": 3e-05,
+     "layer_decay": 0.65,
+     "warmup_share": 0.05,
+     "unfrozen": "last_6_layers",
+     "head_lr_ratio": 30
+    },
+    {
+     "row": "fm_finetune-06",
+     "lr": 0.0001,
+     "layer_decay": 0.65,
+     "warmup_share": 0.05,
+     "unfrozen": "all",
+     "head_lr_ratio": 10
+    },
+    {
+     "row": "fm_finetune-07",
+     "lr": 0.0001,
+     "layer_decay": 1.0,
+     "warmup_share": 0.1,
+     "unfrozen": "last_6_layers",
+     "head_lr_ratio": 10
+    },
+    {
+     "row": "fm_finetune-08",
+     "lr": 0.0001,
+     "layer_decay": 0.8,
+     "warmup_share": 0.05,
+     "unfrozen": "all",
+     "head_lr_ratio": 10
+    },
+    {
+     "row": "fm_finetune-09",
+     "lr": 0.0001,
+     "layer_decay": 0.65,
+     "warmup_share": 0.1,
+     "unfrozen": "all",
+     "head_lr_ratio": 30
+    },
+    {
+     "row": "fm_finetune-10",
+     "lr": 0.0003,
+     "layer_decay": 1.0,
+     "warmup_share": 0.1,
+     "unfrozen": "last_6_layers",
+     "head_lr_ratio": 30
+    },
+    {
+     "row": "fm_finetune-11",
+     "lr": 0.0003,
+     "layer_decay": 0.8,
+     "warmup_share": 0.1,
+     "unfrozen": "all",
+     "head_lr_ratio": 10
+    },
+    {
+     "row": "fm_finetune-12",
+     "lr": 0.0001,
+     "layer_decay": 1.0,
+     "warmup_share": 0.05,
+     "unfrozen": "all",
+     "head_lr_ratio": 30
+    }
+   ]
+  },
+  "gpr": {
+   "arms": [
+    "A1-G",
+    "A2",
+    "A3-G"
+   ],
+   "cap_passes": null,
+   "fixed": {
+    "kernel": "Constant x Matern + White, normalize_y, 2 restarts, random_state 0",
+    "preprocessing": "train-fold median imputation, standardisation"
+   },
+   "rows": [
+    {
+     "row": "gpr-01",
+     "matern_nu": 2.5,
+     "ard": false,
+     "target": "years"
+    },
+    {
+     "row": "gpr-02",
+     "matern_nu": 2.5,
+     "ard": true,
+     "target": "years"
+    },
+    {
+     "row": "gpr-03",
+     "matern_nu": 0.5,
+     "ard": true,
+     "target": "log1p_years"
+    },
+    {
+     "row": "gpr-04",
+     "matern_nu": 0.5,
+     "ard": false,
+     "target": "years"
+    },
+    {
+     "row": "gpr-05",
+     "matern_nu": 1.5,
+     "ard": false,
+     "target": "log1p_years"
+    },
+    {
+     "row": "gpr-06",
+     "matern_nu": 1.5,
+     "ard": true,
+     "target": "log1p_years"
+    },
+    {
+     "row": "gpr-07",
+     "matern_nu": 2.5,
+     "ard": false,
+     "target": "log1p_years"
+    },
+    {
+     "row": "gpr-08",
+     "matern_nu": 0.5,
+     "ard": false,
+     "target": "log1p_years"
+    },
+    {
+     "row": "gpr-09",
+     "matern_nu": 1.5,
+     "ard": true,
+     "target": "years"
+    },
+    {
+     "row": "gpr-10",
+     "matern_nu": 0.5,
+     "ard": true,
+     "target": "years"
+    },
+    {
+     "row": "gpr-11",
+     "matern_nu": 2.5,
+     "ard": true,
+     "target": "log1p_years"
+    },
+    {
+     "row": "gpr-12",
+     "matern_nu": 1.5,
+     "ard": false,
+     "target": "years"
+    }
+   ]
+  },
+  "lgbm": {
+   "arms": [
+    "A1-L",
+    "A3-L"
+   ],
+   "cap_passes": null,
+   "fixed": {
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "reg_lambda": 1.0,
+    "random_state": "seed",
+    "target": "years"
+   },
+   "rows": [
+    {
+     "row": "lgbm-01",
+     "learning_rate": 0.03,
+     "num_leaves": 15,
+     "min_child_samples": 10,
+     "colsample_bytree": 0.8,
+     "n_estimators": 500
+    },
+    {
+     "row": "lgbm-02",
+     "learning_rate": 0.1,
+     "num_leaves": 7,
+     "min_child_samples": 20,
+     "colsample_bytree": 0.5,
+     "n_estimators": 300
+    },
+    {
+     "row": "lgbm-03",
+     "learning_rate": 0.1,
+     "num_leaves": 7,
+     "min_child_samples": 20,
+     "colsample_bytree": 0.8,
+     "n_estimators": 300
+    },
+    {
+     "row": "lgbm-04",
+     "learning_rate": 0.03,
+     "num_leaves": 15,
+     "min_child_samples": 20,
+     "colsample_bytree": 0.8,
+     "n_estimators": 1000
+    },
+    {
+     "row": "lgbm-05",
+     "learning_rate": 0.03,
+     "num_leaves": 31,
+     "min_child_samples": 20,
+     "colsample_bytree": 0.5,
+     "n_estimators": 500
+    },
+    {
+     "row": "lgbm-06",
+     "learning_rate": 0.01,
+     "num_leaves": 31,
+     "min_child_samples": 10,
+     "colsample_bytree": 0.5,
+     "n_estimators": 1000
+    },
+    {
+     "row": "lgbm-07",
+     "learning_rate": 0.03,
+     "num_leaves": 31,
+     "min_child_samples": 5,
+     "colsample_bytree": 0.5,
+     "n_estimators": 1000
+    },
+    {
+     "row": "lgbm-08",
+     "learning_rate": 0.01,
+     "num_leaves": 15,
+     "min_child_samples": 5,
+     "colsample_bytree": 0.5,
+     "n_estimators": 500
+    },
+    {
+     "row": "lgbm-09",
+     "learning_rate": 0.03,
+     "num_leaves": 15,
+     "min_child_samples": 10,
+     "colsample_bytree": 0.8,
+     "n_estimators": 300
+    },
+    {
+     "row": "lgbm-10",
+     "learning_rate": 0.01,
+     "num_leaves": 15,
+     "min_child_samples": 20,
+     "colsample_bytree": 0.5,
+     "n_estimators": 500
+    },
+    {
+     "row": "lgbm-11",
+     "learning_rate": 0.1,
+     "num_leaves": 31,
+     "min_child_samples": 10,
+     "colsample_bytree": 0.5,
+     "n_estimators": 300
+    },
+    {
+     "row": "lgbm-12",
+     "learning_rate": 0.03,
+     "num_leaves": 31,
+     "min_child_samples": 5,
+     "colsample_bytree": 0.8,
+     "n_estimators": 500
+    }
+   ]
+  }
+ },
+ "fixed_arms": {
+  "A0": "Dev median",
+  "A1": "G0 region qEEG GPR (registered reference recipe)",
+  "A4a": "Res-NN as published (untuned)",
+  "A6r": "filterbank tangent-space ridge, alpha by inner PredefinedSplit grid 1e-2..1e5 (registered fitting procedure)",
+  "A7-frozen": "embedding summary + ridge, alpha by inner grid (registered fitting procedure)",
+  "S_EEG/S_all": "non-negative ridge, penalty 1.0 (6.3)"
+ }
+}

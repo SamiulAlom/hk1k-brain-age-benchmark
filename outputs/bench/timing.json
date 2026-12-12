@@ -1,0 +1,218 @@
+{
+  "runs": {
+    "A4b": {
+      "steps_done": 6540,
+      "steps_planned": 6540,
+      "seconds_per_step": 0.028057117381956233,
+      "planned_run_hours": 0.050970429910553824,
+      "truncated": false,
+      "wall_seconds": 185.10816192626953,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130"
+    },
+    "A5": {
+      "steps_done": 1830,
+      "steps_planned": 1830,
+      "seconds_per_step": 0.07174351971006133,
+      "planned_run_hours": 0.036469622519281174,
+      "truncated": false,
+      "wall_seconds": 132.4616198539734,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130"
+    },
+    "A6": {
+      "steps_done": 6540,
+      "steps_planned": 6540,
+      "seconds_per_step": 0.06754616116165021,
+      "planned_run_hours": 0.12270885944366455,
+      "truncated": false,
+      "wall_seconds": 443.1775562763214,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130"
+    },
+    "A7-CBraMod-frozen": {
+      "embedding_hours": 0.027495447595914206,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130"
+    },
+    "A7-CBraMod-ft": {
+      "steps_done": 2625,
+      "steps_planned": 2625,
+      "seconds_per_step": 0.14797810627165295,
+      "planned_run_hours": 0.10790070248974694,
+      "truncated": false,
+      "wall_seconds": 402.90970158576965,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130"
+    },
+    "A7-LaBraM-frozen": {
+      "embedding_hours": 0.026939590639538234,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130"
+    },
+    "A7-LaBraM-ft": {
+      "steps_done": 2625,
+      "steps_planned": 2625,
+      "seconds_per_step": 0.20509336789449056,
+      "planned_run_hours": 0.14954724742306602,
+      "truncated": false,
+      "wall_seconds": 557.8139533996582,
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "torch": "2.14.1+cu130"
+    }
+  },
+  "units_per_t4_hour": 1.8,
+  "prep_hours": 0.16756188028388552,
+  "feature_arms_cpu_hours": 0.009206274284256829,
+  "step1_wall_hours": 1.0824611047903696,
+  "prior_runs_bounds_hours": [
+    2.275805555555556,
+    2.403805555555556
+  ],
+  "projection_lower_bound": {
+    "A7-CBraMod-ft": [
+      {
+        "hours": {
+          "step3_recipes": 7.0980784408251445,
+          "step4_crossfit": 3.2123848332299128,
+          "step5_final": 4.015481041537391,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 36.159806359362605,
+        "colab_units": 17.600972466063503,
+        "cuts_applied": 0,
+        "trials": 12,
+        "fine_tuned": [
+          "A7-CBraMod-ft",
+          "A7-LaBraM-ft"
+        ]
+      },
+      {
+        "hours": {
+          "step3_recipes": 4.732052293883429,
+          "step4_crossfit": 3.2123848332299128,
+          "step5_final": 4.015481041537391,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 31.90095929486752,
+        "colab_units": 17.600972466063503,
+        "cuts_applied": 1,
+        "trials": 8,
+        "fine_tuned": [
+          "A7-CBraMod-ft",
+          "A7-LaBraM-ft"
+        ]
+      },
+      {
+        "hours": {
+          "step3_recipes": 3.5356743144989013,
+          "step4_crossfit": 2.4646485961145825,
+          "step5_final": 3.080810745143228,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 26.71914717165828,
+        "colab_units": 15.91856593255401,
+        "cuts_applied": 2,
+        "trials": 8,
+        "fine_tuned": [
+          "A7-CBraMod-ft"
+        ]
+      },
+      {
+        "hours": {
+          "step3_recipes": 3.5356743144989013,
+          "step4_crossfit": 2.4646485961145825,
+          "step5_final": 2.4280123906830946,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 25.54411013363004,
+        "colab_units": 14.743528894525769,
+        "cuts_applied": 3,
+        "trials": 8,
+        "fine_tuned": [
+          "A7-CBraMod-ft"
+        ]
+      }
+    ]
+  },
+  "projection": {
+    "A7-CBraMod-ft": [
+      {
+        "hours": {
+          "step3_recipes": 7.0980784408251445,
+          "step4_crossfit": 3.2123848332299128,
+          "step5_final": 4.015481041537391,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 36.3902063593626,
+        "colab_units": 17.831372466063502,
+        "cuts_applied": 0,
+        "trials": 12,
+        "fine_tuned": [
+          "A7-CBraMod-ft",
+          "A7-LaBraM-ft"
+        ]
+      },
+      {
+        "hours": {
+          "step3_recipes": 4.732052293883429,
+          "step4_crossfit": 3.2123848332299128,
+          "step5_final": 4.015481041537391,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 32.13135929486752,
+        "colab_units": 17.831372466063502,
+        "cuts_applied": 1,
+        "trials": 8,
+        "fine_tuned": [
+          "A7-CBraMod-ft",
+          "A7-LaBraM-ft"
+        ]
+      },
+      {
+        "hours": {
+          "step3_recipes": 3.5356743144989013,
+          "step4_crossfit": 2.4646485961145825,
+          "step5_final": 3.080810745143228,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 26.949547171658278,
+        "colab_units": 16.14896593255401,
+        "cuts_applied": 2,
+        "trials": 8,
+        "fine_tuned": [
+          "A7-CBraMod-ft"
+        ]
+      },
+      {
+        "hours": {
+          "step3_recipes": 3.5356743144989013,
+          "step4_crossfit": 2.4646485961145825,
+          "step5_final": 2.4280123906830946,
+          "step6_windows": 0.18234811259640588
+        },
+        "total_units": 25.774510133630038,
+        "colab_units": 14.973928894525768,
+        "cuts_applied": 3,
+        "trials": 8,
+        "fine_tuned": [
+          "A7-CBraMod-ft"
+        ]
+      }
+    ]
+  },
+  "per_run_hours": {
+    "A4b": 0.050970429910553824,
+    "A5": 0.036469622519281174,
+    "A6": 0.12270885944366455,
+    "A7-CBraMod-ft": 0.10790070248974694,
+    "A7-LaBraM-ft": 0.14954724742306602
+  }
+}

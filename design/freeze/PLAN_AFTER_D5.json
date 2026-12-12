@@ -1,0 +1,9 @@
+{
+ "reason": "D5 appended verbatim to section 10 after the recipe search completed; text above it is unchanged",
+ "written_utc": "2026-12-04T04:29:59+00:00",
+ "d5_registered_commit": "77fc4af3a",
+ "frozen_plan_sha256_lf": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+ "plan_with_d5_sha256_lf": "3aa09b1ec809d0c468382811e6ca5e0386a63f516829fb27de2d7253650cf055",
+ "trial_rows_sha256_lf": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+ "split_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3"
+}

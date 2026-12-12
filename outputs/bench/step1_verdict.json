@@ -1,0 +1,254 @@
+{
+  "notebook": "05_hk1k_step1_T4.ipynb",
+  "runtime": "GPU T4",
+  "run_utc": "2026-12-01T09:48:34.518504+00:00",
+  "plan_sha256_expected": "aa933c051300818d6dac0eaea4fa55ba80c3e130c269a204396d8d720960dd14",
+  "plan_sha256_found": "aa933c051300818d6dac0eaea4fa55ba80c3e130c269a204396d8d720960dd14",
+  "status": "COMPLETE",
+  "rows": {
+    "G1": {
+      "P1": {
+        "paired_sd": 0.5285514174549366,
+        "half_width": 0.06501182434695721,
+        "status": "PASS",
+        "contrast": "P1 = A4b - A1-L",
+        "paired_sd_boot80_upper": 0.5583154659487645,
+        "half_width_boot80_upper": 0.06867280231169803,
+        "mean_abs_err_diff": -0.08584628593971988
+      },
+      "P4": {
+        "paired_sd": 0.4044968063020424,
+        "half_width": 0.04975310717515121,
+        "status": "PASS",
+        "contrast": "P4 = A7-LaBraM-ft - A4b",
+        "paired_sd_boot80_upper": 0.42696076720565596,
+        "half_width_boot80_upper": 0.05251617436629568,
+        "mean_abs_err_diff": -0.08766047913508061
+      },
+      "status": "GO",
+      "rule": "GO only if BOTH projected half-widths (0.123 x paired SD of |error| differences, fold 0) <= 0.075 y; else STOP; point estimate decides; bootstrap 80% upper bound shown"
+    },
+    "budget": {
+      "rule": "projected total T4-equivalent <= 110: go; > 110: cut order (trials 12->8; fine-tune only e*; 3 seeds outside P1-P4); > 130 after cuts or Colab > 90: stop and ask",
+      "per_run_hours": {
+        "A4b": 0.050970429910553824,
+        "A5": 0.036469622519281174,
+        "A6": 0.12270885944366455,
+        "A7-CBraMod-ft": 0.10790070248974694,
+        "A7-LaBraM-ft": 0.14954724742306602
+      },
+      "projection_by_cuts": {
+        "A7-CBraMod-ft": [
+          {
+            "hours": {
+              "step3_recipes": 7.0980784408251445,
+              "step4_crossfit": 3.2123848332299128,
+              "step5_final": 4.015481041537391,
+              "step6_windows": 0.18234811259640588
+            },
+            "total_units": 36.3902063593626,
+            "colab_units": 17.831372466063502,
+            "cuts_applied": 0,
+            "trials": 12,
+            "fine_tuned": [
+              "A7-CBraMod-ft",
+              "A7-LaBraM-ft"
+            ]
+          },
+          {
+            "hours": {
+              "step3_recipes": 4.732052293883429,
+              "step4_crossfit": 3.2123848332299128,
+              "step5_final": 4.015481041537391,
+              "step6_windows": 0.18234811259640588
+            },
+            "total_units": 32.13135929486752,
+            "colab_units": 17.831372466063502,
+            "cuts_applied": 1,
+            "trials": 8,
+            "fine_tuned": [
+              "A7-CBraMod-ft",
+              "A7-LaBraM-ft"
+            ]
+          },
+          {
+            "hours": {
+              "step3_recipes": 3.5356743144989013,
+              "step4_crossfit": 2.4646485961145825,
+              "step5_final": 3.080810745143228,
+              "step6_windows": 0.18234811259640588
+            },
+            "total_units": 26.949547171658278,
+            "colab_units": 16.14896593255401,
+            "cuts_applied": 2,
+            "trials": 8,
+            "fine_tuned": [
+              "A7-CBraMod-ft"
+            ]
+          },
+          {
+            "hours": {
+              "step3_recipes": 3.5356743144989013,
+              "step4_crossfit": 2.4646485961145825,
+              "step5_final": 2.4280123906830946,
+              "step6_windows": 0.18234811259640588
+            },
+            "total_units": 25.774510133630038,
+            "colab_units": 14.973928894525768,
+            "cuts_applied": 3,
+            "trials": 8,
+            "fine_tuned": [
+              "A7-CBraMod-ft"
+            ]
+          }
+        ]
+      },
+      "status_by_kept_encoder": {
+        "A7-CBraMod-ft": [
+          "GO",
+          0
+        ]
+      },
+      "prior_runs_bounds_hours": [
+        2.275805555555556,
+        2.403805555555556
+      ],
+      "status": "GO"
+    }
+  },
+  "overall": "GO",
+  "implementation_notes": [
+    "Resumable run: completed arms (and the feature-arm block) are saved to checkpoints/arms/ with the plan, split and input hashes and reloaded only if they match; completed arms reuse their validated predictions and timings; newly trained arms use seed 0; wall-clock caps can change steps_done across sessions; the epoch cache is rebuilt. Earlier lost runs add runner-derived lower and upper wall-time bounds; the budget status must agree at both.",
+    "Step-1 recipes (defaults, no search): A4b ResNN stand-in (residual 1-D CNN, 18 x 1920 at 64 Hz, /100 not applied: uV scale via BatchNorm) batch 64, AdamW lr 1e-3 wd 1e-2, 30 passes; A5 = A4b encoder + BiLSTM over up to 20 consecutive clean epochs (random window in training, all clean epochs at scoring), batch 8 subjects, 30 passes; A6 TCN 30 passes; A7 fine-tune: encoder lr 1e-4, head 1e-3, wd 0.05, 3 passes, batch 16 epochs. All: L1 on years, linear warm-up 10% + cosine, AMP, seed 0, fixed passes (no early stopping on fold 0). Wall caps per family (A4b/A5 15 min, A6 20, each fine-tune 30); a capped run is scored as trained and its planned run time = seconds per step x planned steps.",
+    "Subject prediction = median over clean-epoch predictions (A5: sequence output); a Dev subject with no clean epoch gets the training-fold mean age (none expected: G0 found 0).",
+    "A6: architecture details of Gemein 2024 were not read; the braindecode TCN class is used only when the GitHub API licence is permissive; otherwise A6 is 'not evaluated' (A6_status).",
+    "A7 input: 19 channels re-referenced to their average (v2 rule; published montages not yet read [CHECK]), 0.3-75 Hz + 50 Hz notch, 200 Hz, /100. Frozen summary = pre mean, post mean, post - pre, epoch IQR (800-d) + ridge (GridSearchCV, PredefinedSplit on folds 1-4, alphas 1e-2..1e5). Code licences read from the GitHub API before cloning; CBraMod weights licence read from the Hub (HfApi.model_info) and downloaded at that pinned revision; strict missing-key check.",
+    "Feature arms: A1 = G0 R1 form (region qEEG, GPR); A1-G / A1-L = GPR / LightGBM on per-derivation qEEG (pre, post, post - pre; plus the epoch IQR per derivation and band (75th - 25th centile over clean epochs, from the epoch cache)); A2 = HRV + morphology GPR (training mean for ECG-unusable); A3-G = GPR on per-derivation qEEG + HRV + morphology on ECG-usable subjects (A1-G fallback); A3-L = LightGBM on the same. LightGBM 1 seed (seed symmetry). A6r = own implementation (no third-party code): filterbank (5 bands) covariances of the 18 derivations over clean epochs, + 1e-3 x trace/18 ridge (double banana is rank-deficient), log-Euclidean reference mean of the training folds, whitened log map, ridge.",
+    "G1: paired SD with ddof 1 over the locked fold-0 subjects (IDs checked one to one); no near band; incomplete candidate sets or any missing prediction -> UNEVALUATED; A6 'not evaluated' (licence or braindecode failure; no own TCN) leaves D* to A4b/A5, stated in the verdict. Bootstrap 80% upper bound: 2000 subject resamples.",
+    "Budget projection: per-run hours = step-1 planned run hours (4 training folds). Proxies: A4a and A8 ~ A4b, A8-Seq and A9 ~ A5; final fits x 619/495; A5 window variants x 1/3; steps 3-4 on Kaggle (0 Colab units); step 2 CPU = 4 units (design value); step 1 = this notebook's wall time x 1.8. Cut order follows plan section 5 (trials 12->8, then fine-tune only the encoder with the better frozen fold-0 score, then 3 seeds outside D*, the kept encoder, A5 and A8-Seq; both projections reported if the frozen winner is unknown); design v3 section 6 lists a different order and forbids cutting an A7 encoder - Taha to reconcile."
+  ],
+  "errors": [],
+  "env": {
+    "python": "3.13.16",
+    "cpus": 2,
+    "split_seed": 20261201,
+    "smoke_test": false,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "resumed_arms": [
+    "feature_arms",
+    "A4b",
+    "A5",
+    "A6",
+    "A7-CBraMod-frozen",
+    "A7-CBraMod-ft"
+  ],
+  "checkpoint_errors": {},
+  "prior_runs": {
+    "resuming": true,
+    "sessions": {
+      "ps-p5-signal-05-hk1k-step1-t4-20261201052315-533e": [
+        3596.8,
+        3934.7
+      ],
+      "ps-p5-signal-05-hk1k-step1-t4-20261201082115-8e45": [
+        4596.1,
+        4719.0
+      ]
+    },
+    "bounds_s": [
+      8192.900000000001,
+      8653.7
+    ]
+  },
+  "elapsed_s": 3896.9,
+  "split_check": {
+    "recomputed_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "prior_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "match": true
+  },
+  "cache": {
+    "subjects": 619,
+    "clean_epochs": 17483,
+    "subjects_without_clean_epochs": [],
+    "seconds": 603.2227663993835
+  },
+  "feature_counts": {
+    "A1": 96,
+    "A1-G/L": 432,
+    "A2": 30,
+    "A3-G/L": 462,
+    "A6r": 855
+  },
+  "A6_status": {
+    "status": "evaluated",
+    "source": "braindecode 2.1.0 BDTCN (licence bsd-3-clause); hyperparameters 5 blocks, 55 filters, kernel 16, dropout 0.05; Gemein 2024 [5] details not read ([CHECK]); 'architecture of [5], our hyperparameters' not yet claimable"
+  },
+  "foundation_models": {
+    "CBraMod": {
+      "code_licence_api": "mit",
+      "commit": "b9e961003214326972c567eff390e75b0287e32a",
+      "weights": "HF weighting666/CBraMod pretrained_weights.pth at revision 500543c7e30bda1b22bfd51a49301b238dee21fd (Hub licence apache-2.0)",
+      "weights_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "unexpected_keys": []
+    },
+    "LaBraM": {
+      "code_licence_api": "mit",
+      "commit": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "weights": "github 935963004/LaBraM checkpoints/labram-base.pth",
+      "weights_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c",
+      "missing_keys": [
+        "fc_norm.weight",
+        "fc_norm.bias"
+      ],
+      "unexpected_keys": [
+        "logit_scale",
+        "projection_head.0.weight",
+        "projection_head.0.bias",
+        "norm.weight",
+        "norm.bias"
+      ]
+    }
+  },
+  "fold0_mae": {
+    "A1": 0.7202209048116471,
+    "A1-G": 0.7544791819475385,
+    "A1-L": 0.6025621429550929,
+    "A2": 1.4360696864905906,
+    "A3-G": 0.7007291633103416,
+    "A3-L": 0.5811079605928774,
+    "A6r": 0.803230820446376,
+    "A4b": 0.5167158570153729,
+    "A5": 0.8053342237560486,
+    "A6": 0.5623902321897681,
+    "A7-CBraMod-frozen": 0.7471998097141543,
+    "A7-CBraMod-ft": 0.8790730493180444,
+    "A7-LaBraM-frozen": 0.8503778252068466,
+    "A7-LaBraM-ft": 0.42905537788029235
+  },
+  "n_fold0": 124,
+  "provisional": {
+    "D*": "A4b",
+    "D_complete": true,
+    "F*": "A1-L",
+    "F_complete": true,
+    "e*": "A7-LaBraM-ft",
+    "e_complete": true,
+    "note": "provisional, by fold-0 MAE for G1 only; the registered selections use folds 1-4 out-of-fold errors at the freeze",
+    "D_candidates": [
+      "A4b",
+      "A5",
+      "A6"
+    ],
+    "A6_not_evaluated": false
+  },
+  "frozen_winner_for_cut2": "A7-CBraMod-ft",
+  "overall_rule": "GO needs G1 GO and budget GO; budget STOP_ASK first, then UNEVALUATED, then G1 STOP, then budget CUT_ORDER (reported, not GO)"
+}

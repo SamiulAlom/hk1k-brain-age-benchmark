@@ -1,0 +1,9 @@
+{
+ "frozen_utc": "2026-12-01T11:49:37Z",
+ "approved_by": "human, 2026-12-01 ('Approve freeze')",
+ "plan_commit": "846f56636b8224addcf0162972edc5aad2ac8384",
+ "analysis_plan_sha256_lf": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+ "trial_rows_sha256_lf": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+ "split_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+ "note": "Each later notebook verifies these hashes before any affected fit (analysis_plan.md section 6 preamble)."
+}

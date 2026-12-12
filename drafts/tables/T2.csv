@@ -1,0 +1,5 @@
+Contrast,A,B,MAE difference (y),sim lower,sim upper,pointwise lower,pointwise upper,Decision at 0.10 y,Decision at 0.05 y,Decision at 0.15 y
+P1,A4b,A1-G,-0.19432051660144292,-0.26520549802782434,-0.12343553517506148,-0.25027033108276403,-0.1383707021201218,A4b has lower MAE.,A4b has lower MAE.,A4b has lower MAE.
+P2,A3-G,A1-G,-0.05890375244018958,-0.11236422153034803,-0.005443283350031136,-0.10080316162580091,-0.017004343254578246,A3-G has lower MAE.,A3-G has lower MAE.,A3-G has lower MAE. Equivalent within 0.15 years.
+P3,S_all,S_EEG,-0.06050437083027947,-0.08927879789881824,-0.03172994376174071,-0.0831159100383896,-0.037892831622169346,S_all has lower MAE. Equivalent within 0.10 years.,S_all has lower MAE.,S_all has lower MAE. Equivalent within 0.15 years.
+P4,A7-LaBraM-ft,A4b,-0.03904225180008125,-0.08467325122185265,0.006588747621690157,-0.07533014445839355,-0.0027543591417689556,Equivalent within 0.10 years.,"The simultaneous interval was [-0.08, 0.01] years. Direction and equivalence within 0.05 years were unresolved.",Equivalent within 0.15 years.

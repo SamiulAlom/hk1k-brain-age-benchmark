@@ -1,0 +1,2253 @@
+{
+  "notebook": "03_hk1k_g0_CPU.ipynb",
+  "runtime": "CPU",
+  "run_utc": "2026-12-01T03:27:52.071450+00:00",
+  "plan_sha256_expected": "f257d1f70e8a19a070be8160c540f9a8a655acc3098ad97af3dd3fc544fe3f90",
+  "plan_sha256_found": "f257d1f70e8a19a070be8160c540f9a8a655acc3098ad97af3dd3fc544fe3f90",
+  "status": "COMPLETE",
+  "rows": {
+    "G0-t_cpu": {
+      "quantity": "1% CPU test: feature extraction on 6 Dev files (1% of 619)",
+      "seconds_per_file": 0.8880194822947184,
+      "projected_feature_hours": 0.07634500826950426,
+      "n_jobs": 2,
+      "status": "INFO",
+      "note": "CPU part only; the T4 timing and unit projection are in verdict_t4.json"
+    },
+    "G0b": {
+      "conds": [
+        {
+          "name": "MAE(R1) - MAE(R3)",
+          "value": 0.025573780481965264,
+          "threshold": 0.06,
+          "stop_if": "below",
+          "status": "STOP"
+        },
+        {
+          "name": "rho(EEG-only residual, ECG-only residual)",
+          "value": 0.23715242549881313,
+          "threshold": 0.4,
+          "stop_if": "above",
+          "status": "PASS"
+        }
+      ],
+      "status": "STOP",
+      "paired": {
+        "mean": 0.025573780481965264,
+        "ci95": [
+          -0.029394520713144714,
+          0.0752787200014163
+        ],
+        "n": 619
+      },
+      "rule": "under 0.06 y or rho above 0.4: STOP P",
+      "sensitivity": {
+        "MAE(R1_pooled) - MAE(R3)": {
+          "mean": 0.05085775942518747,
+          "ci95": [
+            -0.005342764739911439,
+            0.10412034934135622
+          ],
+          "n": 619
+        },
+        "MAE(R1) - MAE(R3_gpr)": {
+          "mean": 0.0306577236637709,
+          "ci95": [
+            -0.00841052933189271,
+            0.06757030620640593
+          ],
+          "n": 619
+        }
+      },
+      "definition": "R1 = GPR on pre/post/diff region qEEG; R3 = LightGBM on the same qEEG + HRV + ECG morphology; rho on ECG-usable Dev subjects (R2 defined there only)"
+    },
+    "G0d": {
+      "conds": [
+        {
+          "name": "projected MAE gain of best linear fusion",
+          "value": 0.047317043892540156,
+          "threshold": 0.04,
+          "stop_if": "below",
+          "status": "TAHA_DECIDES"
+        }
+      ],
+      "status": "TAHA_DECIDES",
+      "projection": {
+        "rmse_eeg": 1.0902240656014652,
+        "rmse_ecg": 1.9088725481215392,
+        "weight_eeg": 0.8191584683773748,
+        "projected_rmse": 1.0309209455549666,
+        "n": 598,
+        "projected_gain_rmse": 0.059303120046498625,
+        "projected_gain_mae": 0.047317043892540156
+      },
+      "rule": "projected gain under 0.04 y: STOP P",
+      "definition": "D2: best linear fusion of paired OOF residuals a = R1, b = R2 on ECG-usable subjects (uncentred moments); MAE gain = (min RMSE - fused RMSE) x sqrt(2/pi)"
+    },
+    "G0f": {
+      "conds": [
+        {
+          "name": "MAE(L_late) - MAE(L_joint)",
+          "value": 0.005761684116085485,
+          "threshold": 0.02,
+          "stop_if": "below",
+          "status": "BELOW"
+        },
+        {
+          "name": "G0c MAE(R1_pooled) - MAE(R1 pre/post/diff)",
+          "value": 0.025283978943222197,
+          "threshold": 0.02,
+          "stop_if": "below",
+          "status": "TAHA_DECIDES"
+        }
+      ],
+      "status": "TAHA_DECIDES",
+      "paired": {
+        "L": {
+          "mean": 0.005761684116085485,
+          "ci95": [
+            -0.029738832316425136,
+            0.041166712341389335
+          ],
+          "n": 619
+        },
+        "G0c": {
+          "mean": 0.025283978943222197,
+          "ci95": [
+            -0.011960556810244523,
+            0.06612426631687134
+          ],
+          "n": 619
+        }
+      },
+      "L_late_weights_per_fold": [
+        [
+          0.7608806228842916,
+          0.26482279650684415
+        ],
+        [
+          0.779848066977178,
+          0.24014653027492525
+        ],
+        [
+          0.7100688360289197,
+          0.3121570046324645
+        ],
+        [
+          0.7771635078151362,
+          0.2463835343006693
+        ],
+        [
+          0.7263675574427307,
+          0.2966483154305383
+        ]
+      ],
+      "rule": "both under 0.02 y: joint and trajectory terms are dead (already removed from P); reported in the benchmark; not a stop row"
+    },
+    "G0h": {
+      "conds": [
+        {
+          "name": "MAE(R3) - MAE(R3+), LightGBM, paired",
+          "value": -0.017414074828578433,
+          "threshold": 0.03,
+          "stop_if": "below",
+          "status": "STOP"
+        }
+      ],
+      "status": "STOP",
+      "paired": {
+        "mean": -0.017414074828578433,
+        "ci95": [
+          -0.040137180188759426,
+          0.004594958879885651
+        ],
+        "n": 619
+      },
+      "rule": "under 0.03 y: STOP P"
+    }
+  },
+  "overall": "STOP",
+  "overall_stop_row": "G0b",
+  "implementation_notes": [
+    "Split: six age bands at quantiles 1/6..5/6 of quantized age (ties to the same band, searchsorted right); T = round-half-up(0.4 N) = 413 allocated over band x sex strata by largest remainder; strata in sorted order, one default_rng(20261201) permutes each stratum; Dev members dealt round-robin into 5 folds with the offset carried across strata. Hash = SHA-256 of the CSV bytes (LF, float %.6g).",
+    "Units: EDF physical dimension uV used as is, mV x1000, V x1e6; any other label assumed uV (recorded in subject_qc_dev.csv).",
+    "Preprocessing: 4th-order Butterworth zero-phase 0.5-30 Hz EEG, resample_poly 250->64 Hz, 18 double-banana bipolar derivations; ECG 0.5-40 Hz, 250->125 Hz.",
+    "Epochs: whole 30-s epochs; pre = [0,300) s (10 epochs), post = every whole epoch from 300 s to the end. An epoch is masked for every arm if any bipolar EEG sample exceeds |500| uV; masked epochs contribute neither qEEG, RR, beat-locked nor trajectory values.",
+    "qEEG (R1): Welch (4-s Hann, 50% overlap) per epoch and derivation; log relative power in delta 0.5-4, theta 4-8, alpha 8-12, sigma 12-16, beta 16-30 Hz and log total 0.5-30 Hz, averaged over clean epochs, then over 5 regions (left/right temporal chain, left/right parasagittal chain, midline) = 30, plus global median SEF95 and median 5th-centile 1-s peak-to-peak amplitude = 32 per period; R1 uses pre, post and post-pre (96). R1_pooled uses the 32 over all clean epochs (for G0c). Per-derivation values are in the features table only.",
+    "HRV (R2): Pan-Tompkins-style R peaks (5-18 Hz, squared derivative, 150 ms integration, refractory 0.25 s, threshold 0.3 x 98th centile, refined +/-80 ms on |band-passed|); RR valid if 0.25-2.0 s, change < 30% from previous RR, both beats inside clean epochs. ECG usable if >= 100 valid RR covering >= 60% of clean time. Features per period: mean RR, HR, SDNN, RMSSD, pNN50, log LF (0.04-0.15), log HF (0.15-0.4), log wide HF (0.15-1.0 Hz, infant rates), log LF/HF from a 4-Hz tachogram (>= 120 s); pre, post, post-pre. ECG-unusable subjects: R2 predicts the training-fold mean age (flagged; rho and G0d use ECG-usable subjects only).",
+    "R3: LightGBM (500 trees, lr 0.03, 15 leaves, min 10 per leaf, 0.8 row/column subsampling, lambda 1, L2 objective, seed 0; fixed, no search) on R1 qEEG + HRV + median-beat ECG morphology (R amplitude, QRS width at 50% height, beat RMS); missing values native. R3 (LightGBM) is the primary R3 for G0b, G0h and G0e; R3_gpr (GPR on the same features, ECG-usable only, R1 fallback) is reported as sensitivity. PR and QT intervals of v1 were not implemented.",
+    "GPR: constant x Matern 5/2 (isotropic) + white noise, normalize_y, 2 optimizer restarts, features standardised in the training fold, missing values set to the training-fold median.",
+    "R3+ beat-locked features: 18 derivations at 64 Hz averaged from -0.203 to +0.594 s (52 samples) around valid R peaks whose window lies inside one clean epoch, pre and post separately, baseline = mean of the first 10 samples; per derivation: RMS 0-0.1 s (cardiac-field window), mean 0.2-0.6 s (heartbeat-evoked window), peak-to-peak; NaN if fewer than 50 beats or ECG unusable (108 features).",
+    "Trajectory (L_late, L_joint): global (mean over derivations) band values in six bins 0-150, 150-300, 300-450, 450-600, 600-750, 750-end s, plus post-onset slopes; ECG: mean HR and RMSSD per bin and HR slope. L_late = 2 non-negative weights (NNLS, no intercept) on inner-5-fold OOF predictions of a LightGBM EEG member and a LightGBM ECG member (EEG member alone when ECG unusable); L_joint = one LightGBM on both sets plus 36 fold-standardised products (band value x HR of the same bin).",
+    "G0d (D2): w = -mean(b(a-b))/mean((a-b)^2) on paired R1/R2 OOF residuals of ECG-usable subjects, fused RMSE = sqrt(mean((b + w(a-b))^2)), gain x sqrt(2/pi); w unconstrained and reported. Any gate row with a missing input or fewer subjects than registered is UNEVALUATED before row precedence. G0b near-band of 0.01 also applied to rho (unitless).",
+    "HRV after review 010: successive differences only between consecutive valid RR intervals (index step 1); LF/HF from contiguous valid runs of >= 120 s only (PSDs averaged weighted by length); R-detector threshold from clean samples only; median-beat windows must lie wholly in clean samples.",
+    "Paired differences: mean per-subject |error| difference with 2000-draw subject bootstrap 95% CI (seed 20261201), reported, not used in rules."
+  ],
+  "errors": [],
+  "env": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "cpus": 2,
+    "split_seed": 20261201,
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0"
+  },
+  "dataset": {
+    "zenodo_record": "17138539",
+    "version": null,
+    "license": "cc-by-4.0",
+    "files": [
+      {
+        "key": "anon_codex_age_sex.csv",
+        "size": 30850,
+        "md5": "ccae32c94adbb38c3ca3d0dd460dbd77",
+        "md5_registered_ok": true
+      },
+      {
+        "key": "edf_files.zip",
+        "size": 6555915513,
+        "md5": "37caeab7b2d36449eed218fbb9d9b033",
+        "md5_registered_ok": true
+      }
+    ]
+  },
+  "elapsed_s": 1959.9,
+  "split_join": {
+    "csv_rows": 1032,
+    "edf": 1032,
+    "csv_without_edf": [],
+    "edf_without_csv": []
+  },
+  "split": {
+    "sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "n_test": 413,
+    "n_dev": 619,
+    "fold_sizes": {
+      "0": 124,
+      "1": 124,
+      "2": 124,
+      "3": 124,
+      "4": 123
+    },
+    "band_edges": [
+      0.701141553,
+      1.487123288,
+      2.806575342,
+      5.284383562,
+      9.251232877
+    ],
+    "sex_levels": [
+      "Female",
+      "Male"
+    ]
+  },
+  "qc": {
+    "n_dev": 619,
+    "ecg_usable": 598,
+    "epochs_masked_total": 1018,
+    "epochs_total": 18501,
+    "subjects_all_epochs_masked": 0,
+    "near_flat_reference_channels": [
+      [
+        "00B64O",
+        "Fz"
+      ],
+      [
+        "0151RC",
+        "Cz"
+      ],
+      [
+        "015W5S",
+        "Cz"
+      ],
+      [
+        "016EF1",
+        "Fz"
+      ],
+      [
+        "02X87C",
+        "Cz"
+      ],
+      [
+        "03Q8Y5",
+        "Cz"
+      ],
+      [
+        "03Z15R",
+        "Cz"
+      ],
+      [
+        "048E5K",
+        "Cz"
+      ],
+      [
+        "04R1F9",
+        "Cz"
+      ],
+      [
+        "05CK89",
+        "Cz"
+      ],
+      [
+        "0615BF",
+        "Cz"
+      ],
+      [
+        "06E57H",
+        "Cz"
+      ],
+      [
+        "08OV52",
+        "Cz"
+      ],
+      [
+        "08WV12",
+        "Fz"
+      ],
+      [
+        "0986UJ",
+        "Cz"
+      ],
+      [
+        "0FQ117",
+        "Cz"
+      ],
+      [
+        "0L484X",
+        "Fz"
+      ],
+      [
+        "0L837S",
+        "Cz"
+      ],
+      [
+        "0M42Z5",
+        "Cz"
+      ],
+      [
+        "0P7R85",
+        "Cz"
+      ],
+      [
+        "1082XN",
+        "Cz"
+      ],
+      [
+        "111XH3",
+        "Cz"
+      ],
+      [
+        "11Y55G",
+        "Cz"
+      ],
+      [
+        "125LX4",
+        "Cz"
+      ],
+      [
+        "12HB86",
+        "Fz"
+      ],
+      [
+        "12K5T8",
+        "Fz"
+      ],
+      [
+        "12M1H4",
+        "Cz"
+      ],
+      [
+        "12R42R",
+        "Cz"
+      ],
+      [
+        "13OF73",
+        "Cz"
+      ],
+      [
+        "13X92R",
+        "Fz"
+      ],
+      [
+        "143PC6",
+        "Fz"
+      ],
+      [
+        "14N3G4",
+        "Fz"
+      ],
+      [
+        "14VW58",
+        "Cz"
+      ],
+      [
+        "151OQ5",
+        "Fz"
+      ],
+      [
+        "157UP9",
+        "Fz"
+      ],
+      [
+        "15D02L",
+        "Fz"
+      ],
+      [
+        "15R3U3",
+        "Cz"
+      ],
+      [
+        "164S5T",
+        "Cz"
+      ],
+      [
+        "16B4W3",
+        "Fz"
+      ],
+      [
+        "176X3T",
+        "Fz"
+      ],
+      [
+        "177T6O",
+        "Cz"
+      ],
+      [
+        "17MN34",
+        "Fz"
+      ],
+      [
+        "17N62A",
+        "Fz"
+      ],
+      [
+        "17R5S2",
+        "Cz"
+      ],
+      [
+        "181T6R",
+        "Cz"
+      ],
+      [
+        "19U1D8",
+        "Cz"
+      ],
+      [
+        "1B080C",
+        "Fz"
+      ],
+      [
+        "1B993U",
+        "Fz"
+      ],
+      [
+        "1C15N9",
+        "Fz"
+      ],
+      [
+        "1E45B4",
+        "Fz"
+      ],
+      [
+        "1H765X",
+        "Cz"
+      ],
+      [
+        "1K10Y5",
+        "Cz"
+      ],
+      [
+        "1K713S",
+        "Cz"
+      ],
+      [
+        "1O37H2",
+        "Fz"
+      ],
+      [
+        "1P2Q56",
+        "Cz"
+      ],
+      [
+        "1P577W",
+        "Fz"
+      ],
+      [
+        "1QO991",
+        "Cz"
+      ],
+      [
+        "1S0B45",
+        "Fz"
+      ],
+      [
+        "1T585W",
+        "Cz"
+      ],
+      [
+        "1UK327",
+        "Cz"
+      ],
+      [
+        "1X704V",
+        "Fz"
+      ],
+      [
+        "1YR662",
+        "Cz"
+      ],
+      [
+        "2072JC",
+        "Cz"
+      ],
+      [
+        "20GS94",
+        "Fz"
+      ],
+      [
+        "20UX14",
+        "Fz"
+      ],
+      [
+        "213EP6",
+        "Fz"
+      ],
+      [
+        "226S7C",
+        "Cz"
+      ],
+      [
+        "227H9G",
+        "Cz"
+      ],
+      [
+        "231R2M",
+        "Cz"
+      ],
+      [
+        "234QW1",
+        "Fz"
+      ],
+      [
+        "237J1Q",
+        "Cz"
+      ],
+      [
+        "23N88N",
+        "Fz"
+      ],
+      [
+        "23R3X1",
+        "Cz"
+      ],
+      [
+        "2412WV",
+        "Fz"
+      ],
+      [
+        "2427YE",
+        "Fz"
+      ],
+      [
+        "254VV5",
+        "Cz"
+      ],
+      [
+        "25SN43",
+        "Cz"
+      ],
+      [
+        "25WI50",
+        "Fz"
+      ],
+      [
+        "2623AX",
+        "Fz"
+      ],
+      [
+        "26B12Y",
+        "Fz"
+      ],
+      [
+        "276CF2",
+        "Cz"
+      ],
+      [
+        "2784AA",
+        "Cz"
+      ],
+      [
+        "27C3B9",
+        "Fz"
+      ],
+      [
+        "27HU83",
+        "Cz"
+      ],
+      [
+        "2811GU",
+        "Cz"
+      ],
+      [
+        "281A5P",
+        "Fz"
+      ],
+      [
+        "281FC1",
+        "Fz"
+      ],
+      [
+        "28D6O5",
+        "Fz"
+      ],
+      [
+        "2C4J11",
+        "Fz"
+      ],
+      [
+        "2H1D25",
+        "Fz"
+      ],
+      [
+        "2H27P0",
+        "Fz"
+      ],
+      [
+        "2K74S2",
+        "Fz"
+      ],
+      [
+        "2PC344",
+        "Cz"
+      ],
+      [
+        "2QC868",
+        "Cz"
+      ],
+      [
+        "2T535J",
+        "Cz"
+      ],
+      [
+        "2Z944S",
+        "Cz"
+      ],
+      [
+        "30V15E",
+        "Cz"
+      ],
+      [
+        "3162LQ",
+        "Cz"
+      ],
+      [
+        "318QV8",
+        "Cz"
+      ],
+      [
+        "319B6I",
+        "Fz"
+      ],
+      [
+        "31W64I",
+        "Cz"
+      ],
+      [
+        "32D16D",
+        "Cz"
+      ],
+      [
+        "32S7Z5",
+        "Fz"
+      ],
+      [
+        "332LE8",
+        "Fz"
+      ],
+      [
+        "336Q9T",
+        "Fz"
+      ],
+      [
+        "341E2D",
+        "Fz"
+      ],
+      [
+        "3483BX",
+        "Cz"
+      ],
+      [
+        "34Z4V6",
+        "Fz"
+      ],
+      [
+        "3544XH",
+        "Cz"
+      ],
+      [
+        "360MC3",
+        "Fz"
+      ],
+      [
+        "3685PE",
+        "Fz"
+      ],
+      [
+        "3778NF",
+        "Cz"
+      ],
+      [
+        "37X3L8",
+        "Fz"
+      ],
+      [
+        "383H2W",
+        "Cz"
+      ],
+      [
+        "384VH2",
+        "Fz"
+      ],
+      [
+        "3878GR",
+        "Fz"
+      ],
+      [
+        "38GH18",
+        "Cz"
+      ],
+      [
+        "38Q6Q8",
+        "Cz"
+      ],
+      [
+        "38RN05",
+        "Cz"
+      ],
+      [
+        "39RG26",
+        "Cz"
+      ],
+      [
+        "3CL384",
+        "Cz"
+      ],
+      [
+        "3G584U",
+        "Fz"
+      ],
+      [
+        "3GA714",
+        "Cz"
+      ],
+      [
+        "3GL746",
+        "Fz"
+      ],
+      [
+        "3H6U99",
+        "Cz"
+      ],
+      [
+        "3K585B",
+        "Cz"
+      ],
+      [
+        "3N603E",
+        "Cz"
+      ],
+      [
+        "3NV033",
+        "Cz"
+      ],
+      [
+        "3O11W6",
+        "Cz"
+      ],
+      [
+        "3P4N96",
+        "Cz"
+      ],
+      [
+        "3P662K",
+        "Cz"
+      ],
+      [
+        "3Q869G",
+        "Fz"
+      ],
+      [
+        "3T168D",
+        "Fz"
+      ],
+      [
+        "3T758H",
+        "Fz"
+      ],
+      [
+        "3W545R",
+        "Cz"
+      ],
+      [
+        "3W9C46",
+        "Fz"
+      ],
+      [
+        "3XR771",
+        "Cz"
+      ],
+      [
+        "3Y7K20",
+        "Cz"
+      ],
+      [
+        "416EV8",
+        "Cz"
+      ],
+      [
+        "416LH3",
+        "Fz"
+      ],
+      [
+        "42E8D8",
+        "Cz"
+      ],
+      [
+        "432UI5",
+        "Cz"
+      ],
+      [
+        "438FS7",
+        "Fz"
+      ],
+      [
+        "43A66K",
+        "Fz"
+      ],
+      [
+        "43X54N",
+        "Cz"
+      ],
+      [
+        "44I72V",
+        "Fz"
+      ],
+      [
+        "44K25J",
+        "Cz"
+      ],
+      [
+        "45FD17",
+        "Fz"
+      ],
+      [
+        "46Q3J1",
+        "Cz"
+      ],
+      [
+        "46TD68",
+        "Cz"
+      ],
+      [
+        "4710JO",
+        "Fz"
+      ],
+      [
+        "4738NW",
+        "Cz"
+      ],
+      [
+        "47Q0M4",
+        "Cz"
+      ],
+      [
+        "484DD7",
+        "Fz"
+      ],
+      [
+        "48HC31",
+        "Fz"
+      ],
+      [
+        "48M4B1",
+        "Cz"
+      ],
+      [
+        "495T6S",
+        "Cz"
+      ],
+      [
+        "4B829U",
+        "Cz"
+      ],
+      [
+        "4BY223",
+        "Fz"
+      ],
+      [
+        "4E2W62",
+        "Fz"
+      ],
+      [
+        "4EM783",
+        "Cz"
+      ],
+      [
+        "4FH848",
+        "Cz"
+      ],
+      [
+        "4FQ172",
+        "Fz"
+      ],
+      [
+        "4G53M6",
+        "Cz"
+      ],
+      [
+        "4HO167",
+        "Cz"
+      ],
+      [
+        "4JT781",
+        "Cz"
+      ],
+      [
+        "4M834Y",
+        "Fz"
+      ],
+      [
+        "4N84H3",
+        "Cz"
+      ],
+      [
+        "4P34S6",
+        "Fz"
+      ],
+      [
+        "4QQ502",
+        "Cz"
+      ],
+      [
+        "4R2P85",
+        "Fz"
+      ],
+      [
+        "4T69T5",
+        "Fz"
+      ],
+      [
+        "4TO437",
+        "Cz"
+      ],
+      [
+        "4U698Y",
+        "Fz"
+      ],
+      [
+        "4WD457",
+        "Fz"
+      ],
+      [
+        "513P6E",
+        "Cz"
+      ],
+      [
+        "5280VC",
+        "Fz"
+      ],
+      [
+        "52T97K",
+        "Fz"
+      ],
+      [
+        "52W81G",
+        "Cz"
+      ],
+      [
+        "5383QR",
+        "Cz"
+      ],
+      [
+        "538Q8N",
+        "Cz"
+      ],
+      [
+        "555FB2",
+        "Cz"
+      ],
+      [
+        "56F26U",
+        "Cz"
+      ],
+      [
+        "57GQ51",
+        "Fz"
+      ],
+      [
+        "58T74J",
+        "Cz"
+      ],
+      [
+        "595G2K",
+        "Cz"
+      ],
+      [
+        "597OU6",
+        "Cz"
+      ],
+      [
+        "5E223L",
+        "Cz"
+      ],
+      [
+        "5GL111",
+        "Fz"
+      ],
+      [
+        "5I73E2",
+        "Fz"
+      ],
+      [
+        "5K914C",
+        "Cz"
+      ],
+      [
+        "5M78X4",
+        "Fz"
+      ],
+      [
+        "5T763J",
+        "Fz"
+      ],
+      [
+        "5TA285",
+        "Cz"
+      ],
+      [
+        "5TD314",
+        "Cz"
+      ],
+      [
+        "5UF939",
+        "Fz"
+      ],
+      [
+        "5V28Q3",
+        "Fz"
+      ],
+      [
+        "5W42D8",
+        "Fz"
+      ],
+      [
+        "5Y27N5",
+        "Cz"
+      ],
+      [
+        "5Z5L29",
+        "Fz"
+      ],
+      [
+        "612MX9",
+        "Fz"
+      ],
+      [
+        "61JJ42",
+        "Cz"
+      ],
+      [
+        "61RY45",
+        "Cz"
+      ],
+      [
+        "63N88R",
+        "Fz"
+      ],
+      [
+        "65DQ26",
+        "Cz"
+      ],
+      [
+        "65KT46",
+        "Cz"
+      ],
+      [
+        "6658WL",
+        "Cz"
+      ],
+      [
+        "66C28K",
+        "Cz"
+      ],
+      [
+        "66N58U",
+        "Fz"
+      ],
+      [
+        "6744JZ",
+        "Fz"
+      ],
+      [
+        "677P6L",
+        "Cz"
+      ],
+      [
+        "678BK5",
+        "Cz"
+      ],
+      [
+        "698V7W",
+        "Cz"
+      ],
+      [
+        "69D8N7",
+        "Cz"
+      ],
+      [
+        "69IQ71",
+        "Cz"
+      ],
+      [
+        "69M3X6",
+        "Cz"
+      ],
+      [
+        "6B276G",
+        "Fz"
+      ],
+      [
+        "6D572Y",
+        "Fz"
+      ],
+      [
+        "6E5U76",
+        "Cz"
+      ],
+      [
+        "6FO528",
+        "Fz"
+      ],
+      [
+        "6IT482",
+        "Fz"
+      ],
+      [
+        "6L4X37",
+        "Cz"
+      ],
+      [
+        "6L751N",
+        "Cz"
+      ],
+      [
+        "6LO361",
+        "Cz"
+      ],
+      [
+        "6NK818",
+        "Cz"
+      ],
+      [
+        "6OM207",
+        "Fz"
+      ],
+      [
+        "6QM448",
+        "Fz"
+      ],
+      [
+        "6U1B48",
+        "Fz"
+      ],
+      [
+        "70DP73",
+        "Cz"
+      ],
+      [
+        "70J5S1",
+        "Cz"
+      ],
+      [
+        "70K33F",
+        "Cz"
+      ],
+      [
+        "71N7D4",
+        "Cz"
+      ],
+      [
+        "727HQ8",
+        "Cz"
+      ],
+      [
+        "72A4D1",
+        "Fz"
+      ],
+      [
+        "73X54C",
+        "Cz"
+      ],
+      [
+        "73Z8J4",
+        "Fz"
+      ],
+      [
+        "740K4G",
+        "Fz"
+      ],
+      [
+        "74F9C7",
+        "Cz"
+      ],
+      [
+        "74N94C",
+        "Fz"
+      ],
+      [
+        "750O9V",
+        "Fz"
+      ],
+      [
+        "754WW3",
+        "Fz"
+      ],
+      [
+        "759Q4B",
+        "Fz"
+      ],
+      [
+        "75U70X",
+        "Fz"
+      ],
+      [
+        "764S8F",
+        "Fz"
+      ],
+      [
+        "76B73T",
+        "Fz"
+      ],
+      [
+        "76G4B7",
+        "Fz"
+      ],
+      [
+        "7713AL",
+        "Fz"
+      ],
+      [
+        "77OW71",
+        "Cz"
+      ],
+      [
+        "7914MM",
+        "Cz"
+      ],
+      [
+        "795Z4R",
+        "Cz"
+      ],
+      [
+        "7B5R77",
+        "Fz"
+      ],
+      [
+        "7F73X1",
+        "Cz"
+      ],
+      [
+        "7H6R05",
+        "Cz"
+      ],
+      [
+        "7K747O",
+        "Fz"
+      ],
+      [
+        "7M75D8",
+        "Cz"
+      ],
+      [
+        "7R51P5",
+        "Cz"
+      ],
+      [
+        "7S242N",
+        "Cz"
+      ],
+      [
+        "7T1L46",
+        "Fz"
+      ],
+      [
+        "7V5R56",
+        "Fz"
+      ],
+      [
+        "7XD213",
+        "Cz"
+      ],
+      [
+        "80E5D2",
+        "Cz"
+      ],
+      [
+        "80P5G1",
+        "Fz"
+      ],
+      [
+        "80V02M",
+        "Fz"
+      ],
+      [
+        "8128DH",
+        "Cz"
+      ],
+      [
+        "818P2R",
+        "Fz"
+      ],
+      [
+        "819T6B",
+        "Cz"
+      ],
+      [
+        "81A6G8",
+        "Fz"
+      ],
+      [
+        "81WX91",
+        "Cz"
+      ],
+      [
+        "825AA0",
+        "Fz"
+      ],
+      [
+        "82P73X",
+        "Fz"
+      ],
+      [
+        "83J96H",
+        "Cz"
+      ],
+      [
+        "83VN67",
+        "Cz"
+      ],
+      [
+        "83Y24G",
+        "Cz"
+      ],
+      [
+        "848L4B",
+        "Cz"
+      ],
+      [
+        "84F26P",
+        "Fz"
+      ],
+      [
+        "860TE5",
+        "Fz"
+      ],
+      [
+        "868XP3",
+        "Fz"
+      ],
+      [
+        "873M6C",
+        "Cz"
+      ],
+      [
+        "875L7C",
+        "Fz"
+      ],
+      [
+        "875S2D",
+        "Fz"
+      ],
+      [
+        "87LM47",
+        "Cz"
+      ],
+      [
+        "88G16N",
+        "Cz"
+      ],
+      [
+        "88P33T",
+        "Cz"
+      ],
+      [
+        "88R1E8",
+        "Fz"
+      ],
+      [
+        "89V7N0",
+        "Cz"
+      ],
+      [
+        "8D14V4",
+        "Cz"
+      ],
+      [
+        "8D1Z65",
+        "Fz"
+      ],
+      [
+        "8E22M2",
+        "Fz"
+      ],
+      [
+        "8F64S1",
+        "Cz"
+      ],
+      [
+        "8G294J",
+        "Fz"
+      ],
+      [
+        "8G77O1",
+        "Fz"
+      ],
+      [
+        "8I128U",
+        "Fz"
+      ],
+      [
+        "8J13C1",
+        "Cz"
+      ],
+      [
+        "8L304B",
+        "Fz"
+      ],
+      [
+        "8P32K4",
+        "Cz"
+      ],
+      [
+        "8RY876",
+        "Cz"
+      ],
+      [
+        "8U50V4",
+        "Fz"
+      ],
+      [
+        "8V67I4",
+        "Fz"
+      ],
+      [
+        "8X681F",
+        "Cz"
+      ],
+      [
+        "8ZO193",
+        "Cz"
+      ],
+      [
+        "91UR01",
+        "Fz"
+      ],
+      [
+        "926UK4",
+        "Fz"
+      ],
+      [
+        "93NO21",
+        "Cz"
+      ],
+      [
+        "9517IO",
+        "Cz"
+      ],
+      [
+        "9769ED",
+        "Cz"
+      ],
+      [
+        "985L1W",
+        "Fz"
+      ],
+      [
+        "98A68Q",
+        "Cz"
+      ],
+      [
+        "98IA23",
+        "Fz"
+      ],
+      [
+        "9D153C",
+        "Cz"
+      ],
+      [
+        "9D6L67",
+        "Fz"
+      ],
+      [
+        "9GO631",
+        "Cz"
+      ],
+      [
+        "9I75E2",
+        "Cz"
+      ],
+      [
+        "9J7X86",
+        "Cz"
+      ],
+      [
+        "9K8F69",
+        "Fz"
+      ],
+      [
+        "9R43N4",
+        "Fz"
+      ],
+      [
+        "9S1R71",
+        "Fz"
+      ],
+      [
+        "9W4I63",
+        "Cz"
+      ],
+      [
+        "9X363F",
+        "Fz"
+      ],
+      [
+        "A2M925",
+        "Fz"
+      ],
+      [
+        "A4G854",
+        "Fz"
+      ],
+      [
+        "B1665W",
+        "Cz"
+      ],
+      [
+        "B217Y7",
+        "Cz"
+      ],
+      [
+        "B37G46",
+        "Cz"
+      ],
+      [
+        "B4P776",
+        "Fz"
+      ],
+      [
+        "B5194T",
+        "Cz"
+      ],
+      [
+        "B82G53",
+        "Fz"
+      ],
+      [
+        "B83M24",
+        "Fz"
+      ],
+      [
+        "BO5727",
+        "Cz"
+      ],
+      [
+        "C046R0",
+        "Cz"
+      ],
+      [
+        "C04Y46",
+        "Cz"
+      ],
+      [
+        "C1M853",
+        "Cz"
+      ],
+      [
+        "C24I17",
+        "Cz"
+      ],
+      [
+        "C267V1",
+        "Cz"
+      ],
+      [
+        "C35Y03",
+        "Cz"
+      ],
+      [
+        "C638X1",
+        "Fz"
+      ],
+      [
+        "CV7424",
+        "Cz"
+      ],
+      [
+        "D283X9",
+        "Fz"
+      ],
+      [
+        "D6651L",
+        "Cz"
+      ],
+      [
+        "D784V2",
+        "Cz"
+      ],
+      [
+        "D7Y433",
+        "Fz"
+      ],
+      [
+        "DC2447",
+        "Fz"
+      ],
+      [
+        "DJ5503",
+        "Fz"
+      ],
+      [
+        "DX2116",
+        "Cz"
+      ],
+      [
+        "E0385N",
+        "Fz"
+      ],
+      [
+        "E1555S",
+        "Cz"
+      ],
+      [
+        "E1P518",
+        "Fz"
+      ],
+      [
+        "E3V418",
+        "Fz"
+      ],
+      [
+        "E5354D",
+        "Cz"
+      ],
+      [
+        "E575Y7",
+        "Cz"
+      ],
+      [
+        "E589P9",
+        "Fz"
+      ],
+      [
+        "E5P644",
+        "Cz"
+      ],
+      [
+        "E64C46",
+        "Fz"
+      ],
+      [
+        "F044K9",
+        "Cz"
+      ],
+      [
+        "F244M0",
+        "Cz"
+      ],
+      [
+        "F30D37",
+        "Cz"
+      ],
+      [
+        "F48C80",
+        "Cz"
+      ],
+      [
+        "F6819V",
+        "Cz"
+      ],
+      [
+        "F9L281",
+        "Fz"
+      ],
+      [
+        "F9U182",
+        "Fz"
+      ],
+      [
+        "G3M241",
+        "Fz"
+      ],
+      [
+        "G681B5",
+        "Cz"
+      ],
+      [
+        "G686E0",
+        "Fz"
+      ],
+      [
+        "G775H9",
+        "Fz"
+      ],
+      [
+        "GI3146",
+        "Fz"
+      ],
+      [
+        "H6981D",
+        "Cz"
+      ],
+      [
+        "HW1658",
+        "Cz"
+      ],
+      [
+        "I21T06",
+        "Cz"
+      ],
+      [
+        "I4236O",
+        "Cz"
+      ],
+      [
+        "I7K221",
+        "Cz"
+      ],
+      [
+        "I97L61",
+        "Cz"
+      ],
+      [
+        "IG1334",
+        "Cz"
+      ],
+      [
+        "J7175I",
+        "Fz"
+      ],
+      [
+        "J79U63",
+        "Cz"
+      ],
+      [
+        "J866H6",
+        "Cz"
+      ],
+      [
+        "JB5308",
+        "Cz"
+      ],
+      [
+        "JG6565",
+        "Fz"
+      ],
+      [
+        "JM8638",
+        "Cz"
+      ],
+      [
+        "K102J5",
+        "Fz"
+      ],
+      [
+        "K260Z6",
+        "Cz"
+      ],
+      [
+        "K329K9",
+        "Fz"
+      ],
+      [
+        "K433O6",
+        "Cz"
+      ],
+      [
+        "K68Q57",
+        "Fz"
+      ],
+      [
+        "K7535V",
+        "Cz"
+      ],
+      [
+        "KL6573",
+        "Cz"
+      ],
+      [
+        "L13B43",
+        "Cz"
+      ],
+      [
+        "L33Z86",
+        "Cz"
+      ],
+      [
+        "L44F52",
+        "Cz"
+      ],
+      [
+        "L47A89",
+        "Fz"
+      ],
+      [
+        "L5148W",
+        "Cz"
+      ],
+      [
+        "L5X883",
+        "Fz"
+      ],
+      [
+        "L76W72",
+        "Cz"
+      ],
+      [
+        "L8A320",
+        "Cz"
+      ],
+      [
+        "LO4363",
+        "Cz"
+      ],
+      [
+        "M6109B",
+        "Cz"
+      ],
+      [
+        "M874K2",
+        "Fz"
+      ],
+      [
+        "MB5253",
+        "Cz"
+      ],
+      [
+        "MP5341",
+        "Cz"
+      ],
+      [
+        "N22C78",
+        "Cz"
+      ],
+      [
+        "N3D101",
+        "Cz"
+      ],
+      [
+        "N44W08",
+        "Cz"
+      ],
+      [
+        "N642J8",
+        "Fz"
+      ],
+      [
+        "NF2472",
+        "Fz"
+      ],
+      [
+        "NJ4805",
+        "Cz"
+      ],
+      [
+        "NR8667",
+        "Fz"
+      ],
+      [
+        "O1147I",
+        "Cz"
+      ],
+      [
+        "O17X23",
+        "Cz"
+      ],
+      [
+        "O184N1",
+        "Fz"
+      ],
+      [
+        "O2642K",
+        "Cz"
+      ],
+      [
+        "O4534O",
+        "Cz"
+      ],
+      [
+        "O5128C",
+        "Cz"
+      ],
+      [
+        "OR6370",
+        "Cz"
+      ],
+      [
+        "P1252T",
+        "Fz"
+      ],
+      [
+        "P128P5",
+        "Fz"
+      ],
+      [
+        "P2495H",
+        "Fz"
+      ],
+      [
+        "P3795K",
+        "Cz"
+      ],
+      [
+        "P3L577",
+        "Fz"
+      ],
+      [
+        "P3N876",
+        "Pz"
+      ],
+      [
+        "P3V722",
+        "Fz"
+      ],
+      [
+        "P41N24",
+        "Cz"
+      ],
+      [
+        "P52Y24",
+        "Cz"
+      ],
+      [
+        "P8963L",
+        "Cz"
+      ],
+      [
+        "Q12X08",
+        "Cz"
+      ],
+      [
+        "Q333N0",
+        "Cz"
+      ],
+      [
+        "Q3429U",
+        "Fz"
+      ],
+      [
+        "Q658U5",
+        "Cz"
+      ],
+      [
+        "Q8P204",
+        "Fz"
+      ],
+      [
+        "R23C17",
+        "Cz"
+      ],
+      [
+        "R4284M",
+        "Fz"
+      ],
+      [
+        "R6115K",
+        "Cz"
+      ],
+      [
+        "R674I2",
+        "Cz"
+      ],
+      [
+        "R7753H",
+        "Fz"
+      ],
+      [
+        "RA6828",
+        "Cz"
+      ],
+      [
+        "RI7322",
+        "Fz"
+      ],
+      [
+        "RM1163",
+        "Cz"
+      ],
+      [
+        "S1736V",
+        "Fz"
+      ],
+      [
+        "S187M0",
+        "Cz"
+      ],
+      [
+        "S3218V",
+        "Fz"
+      ],
+      [
+        "S4636R",
+        "Cz"
+      ],
+      [
+        "S824S2",
+        "Cz"
+      ],
+      [
+        "T01C47",
+        "Cz"
+      ],
+      [
+        "T27H55",
+        "Fz"
+      ],
+      [
+        "U353I5",
+        "Cz"
+      ],
+      [
+        "U6C678",
+        "Fz"
+      ],
+      [
+        "U6W617",
+        "Fz"
+      ],
+      [
+        "U79W23",
+        "Cz"
+      ],
+      [
+        "U8067P",
+        "Fz"
+      ],
+      [
+        "UE6344",
+        "Cz"
+      ],
+      [
+        "UH7638",
+        "Cz"
+      ],
+      [
+        "UM4369",
+        "Cz"
+      ],
+      [
+        "V022A8",
+        "Fz"
+      ],
+      [
+        "V0R378",
+        "Fz"
+      ],
+      [
+        "V164D7",
+        "Fz"
+      ],
+      [
+        "V43R56",
+        "Fz"
+      ],
+      [
+        "V7E658",
+        "Fz"
+      ],
+      [
+        "V815U8",
+        "Fz"
+      ],
+      [
+        "V8Z110",
+        "Fz"
+      ],
+      [
+        "VY1483",
+        "Cz"
+      ],
+      [
+        "W13I61",
+        "Fz"
+      ],
+      [
+        "W4443K",
+        "Cz"
+      ],
+      [
+        "W6314I",
+        "Cz"
+      ],
+      [
+        "WA5825",
+        "Cz"
+      ],
+      [
+        "WK3744",
+        "Fz"
+      ],
+      [
+        "X2313G",
+        "Fz"
+      ],
+      [
+        "X2376C",
+        "Fz"
+      ],
+      [
+        "X3968F",
+        "Fz"
+      ],
+      [
+        "X5O308",
+        "Cz"
+      ],
+      [
+        "X6618O",
+        "Cz"
+      ],
+      [
+        "X750Y1",
+        "Cz"
+      ],
+      [
+        "X766E8",
+        "Fz"
+      ],
+      [
+        "Y00V40",
+        "Cz"
+      ],
+      [
+        "Y1448A",
+        "Cz"
+      ],
+      [
+        "Y32G19",
+        "Cz"
+      ],
+      [
+        "Y4368A",
+        "Cz"
+      ],
+      [
+        "Y6645M",
+        "Cz"
+      ],
+      [
+        "Y964H9",
+        "Fz"
+      ],
+      [
+        "YE3756",
+        "Cz"
+      ],
+      [
+        "Z2C164",
+        "Fz"
+      ],
+      [
+        "Z5816I",
+        "Cz"
+      ],
+      [
+        "Z611C1",
+        "Cz"
+      ]
+    ],
+    "label_sets": {
+      "plain": 615,
+      "REF": 4
+    },
+    "units": {
+      "uv": 619
+    },
+    "duration_min_s": 647.0
+  },
+  "cache": {
+    "bytes": 1425546849,
+    "published": false,
+    "location": "runtime data/cache (EEG 64 Hz float16, ECG 125 Hz float16)"
+  },
+  "feature_counts": {
+    "R1": 96,
+    "R1_pooled": 32,
+    "R2": 27,
+    "R3": 126,
+    "R3+": 234,
+    "L_eeg": 42,
+    "L_ecg": 13
+  },
+  "arms": {
+    "R1": {
+      "mae_all": 0.7930866049161577,
+      "rmse_all": 1.1084807297643686,
+      "mae_ecg_usable": 0.7853766757397801,
+      "rmse_ecg_usable": 1.0902240656014652,
+      "n": 619
+    },
+    "R1_pooled": {
+      "mae_all": 0.8183705838593799,
+      "rmse_all": 1.1307927743779163,
+      "mae_ecg_usable": 0.812499501803093,
+      "rmse_ecg_usable": 1.1181743624939051,
+      "n": 619
+    },
+    "R2": {
+      "mae_all": 1.3944099460639163,
+      "rmse_all": 1.9894574433019165,
+      "mae_ecg_usable": 1.3313378996231857,
+      "rmse_ecg_usable": 1.9088725481215392,
+      "n": 619
+    },
+    "R3": {
+      "mae_all": 0.7675128244341923,
+      "rmse_all": 1.1519154506102582,
+      "mae_ecg_usable": 0.7485381552033749,
+      "rmse_ecg_usable": 1.1180918099214392,
+      "n": 619
+    },
+    "R3_gpr": {
+      "mae_all": 0.7624288812523867,
+      "rmse_all": 1.0758190414962434,
+      "mae_ecg_usable": 0.7536423430510273,
+      "rmse_ecg_usable": 1.0558125978071877,
+      "n": 619
+    },
+    "R3plus": {
+      "mae_all": 0.7849268992627707,
+      "rmse_all": 1.1628491745377825,
+      "mae_ecg_usable": 0.7667275679597714,
+      "rmse_ecg_usable": 1.1303497801425266,
+      "n": 619
+    },
+    "L_late": {
+      "mae_all": 0.8316952421622118,
+      "rmse_all": 1.194614429369145,
+      "mae_ecg_usable": 0.8246739976235652,
+      "rmse_ecg_usable": 1.1782162513201757,
+      "n": 619
+    },
+    "L_joint": {
+      "mae_all": 0.8259335580461261,
+      "rmse_all": 1.2401322222893911,
+      "mae_ecg_usable": 0.8033341043168077,
+      "rmse_ecg_usable": 1.198500031254533,
+      "n": 619
+    }
+  },
+  "n_ecg_usable": 598,
+  "overall_scope": "CPU stop rows G0b, G0d, G0h in registered order; G0-t and G0e are in verdict_t4.json; Taha combines them"
+}

@@ -1,0 +1,248 @@
+{
+  "scope": "restricted",
+  "restricted": true,
+  "remaining_seconds": 16363.116962887001,
+  "estimated_seconds": {
+    "full": 164423.42708563642,
+    "restricted": 11495.711790862239
+  },
+  "pilot_rates": {
+    "A4b": {
+      "ig_seconds_per_epoch": 0.23732283737496118,
+      "deletion_seconds_per_epoch": 0.0020197136875026445
+    },
+    "A7-LaBraM-ft": {
+      "ig_seconds_per_epoch": 3.808005912249996,
+      "deletion_seconds_per_epoch": 0.029423593218751876
+    },
+    "A1-G": {
+      "seconds_per_permutation": 0.17856608500005677
+    },
+    "A3-G": {
+      "seconds_per_permutation": 0.41371450899987394
+    }
+  },
+  "clean_epochs": 11719,
+  "assumed_units_per_hour": 1.8,
+  "reserve_seconds": 180,
+  "estimand": "Sum of signed feature-level changes in whole-cohort MAE, each averaged over 20 within-scoring-branch permutations.",
+  "band_region": [
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "alpha",
+      "region": "LP",
+      "mae_increase": 0.017131814252580185
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "alpha",
+      "region": "LT",
+      "mae_increase": 0.23330222576474408
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "alpha",
+      "region": "MID",
+      "mae_increase": -5.7124677964925924e-06
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "alpha",
+      "region": "RP",
+      "mae_increase": 0.01923840477362209
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "alpha",
+      "region": "RT",
+      "mae_increase": 0.21223113610753014
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "beta",
+      "region": "LP",
+      "mae_increase": 0.2550059616680547
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "beta",
+      "region": "LT",
+      "mae_increase": 0.06904684242736871
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "beta",
+      "region": "MID",
+      "mae_increase": 0.06262828729878898
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "beta",
+      "region": "RP",
+      "mae_increase": 0.009254267194626742
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "beta",
+      "region": "RT",
+      "mae_increase": 0.016233050927960603
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "delta",
+      "region": "LP",
+      "mae_increase": -0.00011459727052568481
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "delta",
+      "region": "LT",
+      "mae_increase": -4.8529395879010063e-05
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "delta",
+      "region": "MID",
+      "mae_increase": -7.797038324952597e-06
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "delta",
+      "region": "RP",
+      "mae_increase": -6.366257858318458e-05
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "delta",
+      "region": "RT",
+      "mae_increase": 0.0044248636088728924
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "logtot",
+      "region": "LP",
+      "mae_increase": 0.01481937963951867
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "logtot",
+      "region": "LT",
+      "mae_increase": 0.00017110635971686605
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "logtot",
+      "region": "MID",
+      "mae_increase": 0.044193395897093604
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "logtot",
+      "region": "RP",
+      "mae_increase": 0.07582847547338578
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "logtot",
+      "region": "RT",
+      "mae_increase": 0.6131442835682158
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "sigma",
+      "region": "LP",
+      "mae_increase": 1.0690634737294558
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "sigma",
+      "region": "LT",
+      "mae_increase": 1.8161702574182034e-05
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "sigma",
+      "region": "MID",
+      "mae_increase": 0.13898683961632274
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "sigma",
+      "region": "RP",
+      "mae_increase": 0.05698795367028138
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "sigma",
+      "region": "RT",
+      "mae_increase": -0.002752360895397049
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "theta",
+      "region": "LP",
+      "mae_increase": 0.04189366594512803
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "theta",
+      "region": "LT",
+      "mae_increase": -0.0007327976400079649
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "theta",
+      "region": "MID",
+      "mae_increase": 0.0627341782259701
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "theta",
+      "region": "RP",
+      "mae_increase": 0.013855140088742461
+    },
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "band": "theta",
+      "region": "RT",
+      "mae_increase": 0.09005057087183589
+    }
+  ],
+  "modalities": [
+    {
+      "arm": "A1-G",
+      "modality": "EEG",
+      "mae_increase": 3.116518021525876
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "notebook": "08d_hk1k_score_T_CPU.ipynb",
+  "status": "COMPLETE",
+  "run_utc": "2026-12-08T12:14:49.269428+00:00",
+  "errors": [],
+  "notes": [],
+  "env": {
+    "python": "3.13.18"
+  },
+  "elapsed_s": 173.4,
+  "attempt": 1,
+  "retry_reason": null,
+  "launch_nonce": "08765f2ea12a4c6ec461c7ed13e6feef",
+  "inputs": {
+    "freeze_T_sha256": "b068e7f069fc86d439c8abfadbf37ac5b716af61eb2ae22c2b6793544f52a140",
+    "pred_T_sha256": "ca5a12655e6ffd8a0806413eb669f0235205bee9834fbb3dd874ec3073851f01",
+    "n_T": 413,
+    "strata": 12
+  },
+  "label_levels_T": 92,
+  "score_T_sha256": "f7bc8acc93423e82fe533a04bca217ad5e558cc524903f103655a312faecb1f1"
+}

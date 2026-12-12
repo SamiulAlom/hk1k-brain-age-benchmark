@@ -1,0 +1,13 @@
+{
+ "attempts": [
+  {
+   "n": 1,
+   "freeze": "b068e7f069fc86d439c8abfadbf37ac5b716af61eb2ae22c2b6793544f52a140",
+   "pred": "ca5a12655e6ffd8a0806413eb669f0235205bee9834fbb3dd874ec3073851f01",
+   "record": "8686c31d2fc0bfa496689e1a317e9685318c82693a6cc0fcbac9f57098e75ed0",
+   "reason": null,
+   "launch_nonce": "08765f2ea12a4c6ec461c7ed13e6feef",
+   "launched_utc": "2026-12-08T12:14:17.177947+00:00"
+  }
+ ]
+}

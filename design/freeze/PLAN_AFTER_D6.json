@@ -1,0 +1,11 @@
+{
+ "reason": "D6 appended verbatim to section 10 after 07b and 07d completed; text above it is unchanged",
+ "written_utc": "2026-12-06T16:11:16+00:00",
+ "d6_registered_commit": "49ee618f8",
+ "d6_sha256_lf": "da08ee4ec97927c4775739f9a532361f1c80aeed2b0670002cd9afb9b6765ba2",
+ "plan_with_d5_sha256_lf": "3aa09b1ec809d0c468382811e6ca5e0386a63f516829fb27de2d7253650cf055",
+ "plan_with_d6_sha256_lf": "dd2facba5aafbf32d696754f31b9fc4725ef057071550cd545187da17fbfcd9e",
+ "frozen_plan_sha256_lf": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+ "trial_rows_sha256_lf": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+ "split_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3"
+}

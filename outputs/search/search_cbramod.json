@@ -1,0 +1,273 @@
+{
+  "notebook": "06e_hk1k_search_cbramod_T4.ipynb",
+  "shard": "cbramod",
+  "arms_registered": [
+    "A7-CBraMod-ft"
+  ],
+  "run_utc": "2026-12-01T21:08:51.863897+00:00",
+  "plan_sha256_expected": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "status": "COMPLETE",
+  "arms": {
+    "A7-CBraMod-ft": {
+      "trials": {
+        "fm_finetune-01": {
+          "mae": 0.6770102195433468,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.8475498129163307,
+            0.9722067866633064,
+            0.6770102195433468
+          ],
+          "seconds": 446.24908908600037,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        },
+        "fm_finetune-02": {
+          "mae": 7.7260785476693545,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            7.7260785476693545,
+            8.933204303717744,
+            9.159136763395164
+          ],
+          "seconds": 283.8699727039998,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-03": {
+          "mae": 4.601253692397177,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            4.601253692397177,
+            6.422462116217741,
+            6.5114080587580645
+          ],
+          "seconds": 424.107038653,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-04": {
+          "mae": 8.148473330935484,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            8.148473330935484,
+            11.341627942830648,
+            11.980677842024196
+          ],
+          "seconds": 283.81511835300034,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-05": {
+          "mae": 7.7111131211320565,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            7.7111131211320565,
+            9.815489144947584,
+            10.594037847064518
+          ],
+          "seconds": 283.1832330869993,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-06": {
+          "mae": 8.474314434766132,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            8.474314434766132,
+            10.242664359161292,
+            10.51536156178226
+          ],
+          "seconds": 422.4834342330005,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-07": {
+          "mae": 5.511240619060484,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            5.511240619060484,
+            5.998647688112903,
+            7.1753130486774195
+          ],
+          "seconds": 283.70830099700015,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-08": {
+          "mae": 2.7112307090219767,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            2.7112307090219767,
+            3.4768387484889107,
+            3.5069090671595258
+          ],
+          "seconds": 422.35378977100027,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-09": {
+          "mae": 8.977708777004034,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            8.977708777004034,
+            10.8114647623871,
+            10.872484167629034
+          ],
+          "seconds": 424.12379697100005,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-10": {
+          "mae": 3.5495847252903223,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            3.5495847252903223,
+            4.379129038919355,
+            5.9748972220645165
+          ],
+          "seconds": 285.09832242799985,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-11": {
+          "mae": 0.9471369419637098,
+          "best_pass": 1,
+          "passes_run": 3,
+          "curve": [
+            0.9471369419637098,
+            2.462356038039818,
+            1.5068468544450606
+          ],
+          "seconds": 424.0913328679999,
+          "best_at_cap": false,
+          "ran_to_cap": true
+        },
+        "fm_finetune-12": {
+          "mae": 0.6706224814380041,
+          "best_pass": 3,
+          "passes_run": 3,
+          "curve": [
+            0.835383540294859,
+            1.018655746172379,
+            0.6706224814380041
+          ],
+          "seconds": 423.2918677690004,
+          "best_at_cap": true,
+          "ran_to_cap": true
+        }
+      },
+      "pending": [],
+      "failed_rows": {},
+      "ctx": {
+        "code_licence": "mit",
+        "commit": "b9e961003214326972c567eff390e75b0287e32a",
+        "hf_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+        "weights_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+        "weights_licence": "apache-2.0 (Hub, verified in step 1)"
+      },
+      "n_completed": 12,
+      "n_registered": 12,
+      "complete": true,
+      "status": "COMPLETE",
+      "selected_row": "fm_finetune-12",
+      "selected_mae": 0.6706224814380041,
+      "selected_pass": 3,
+      "selected_digest": "9e492971150552163cff801d4f902b6fa19332feb646c6a82e806920ddbe24f0",
+      "handoff_sha256": "d690b3bf3a15b711706f4b308bb17e912274ebc0ae103b7d9fb3582c2944c0d5"
+    }
+  },
+  "resumed_trials": [],
+  "implementation": "nb06-v15",
+  "implementation_notes": [
+    "Recipe search per analysis_plan.md 6.3 on fold 0 (124 children), training on Dev folds 1-4, seed 0; trial rows from design/freeze/trial_rows.json (hash checked).",
+    "Neural trials: the full fold-0 vector (fallbacks included) is scored after every pass; earliest minimum kept; stop after 5 passes without strict improvement or at the cap (30; 3 for A7); linear warm-up then cosine over ceil(n/batch) x cap updates incl. the partial batch (pure cosine for A6).",
+    "ECG arms trained on ECG-usable training children; unusable ECG at scoring -> mean age of all 495 training children (A2, A8, A8-Seq), the settled A1 twin (A3-G/L), the settled A5 winner from 06b (A9). No clean EEG -> training mean for EEG-dependent arms.",
+    "A8: residual CNN (7 blocks) on 30-s ECG epochs at 125 Hz in mV. A8-Seq: packed BiLSTM over a 4-block CNN on 4-Hz RR tachograms (s) of the same clean epochs (design v3: tachogram input). A9: residual CNN on 19 channels (18 bipolar uV + ECG at 64 Hz scaled to the EEG's training median epoch SD), batch 64, median over epochs (frozen recipe).",
+    "Sequence models encode valid epochs only and use packed sequences, so padding never enters BatchNorm or the LSTM.",
+    "Fail fast (decision 016): no retries. Any error, or a saved trial that is refused or corrupt, stops the shard; it is rerun from scratch (or resumed when its saved trials are valid). Documented row failures (6.3): non-finite model outputs, saved as failure records. A lost runtime refits the rows started after the last checkpoint copy (identical settings; the time counts against the compute budget).",
+    "Pinned: CBraMod code b9e9610 + HF revision 500543c + weights SHA-256; LaBraM c431221 with blob check; braindecode 2.1.0.",
+    "Fold-0 numbers are recipe-selection data only (6.3)."
+  ],
+  "errors": [],
+  "smoke_test": false,
+  "disk": {
+    "before extraction (5.56 GB of selected members + 1 GB)": 246384218112,
+    "before cache": 240771432448,
+    "before consolidation (3.99 GB + 2 GB for weights and temporaries)": 236550455296
+  },
+  "env": {
+    "python": "3.13.16",
+    "cpus": 2,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "elapsed_s": 7104.2,
+  "frozen": {
+    "plan": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+    "trial_rows": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+    "manifest_commit": "846f56636b8224addcf0162972edc5aad2ac8384",
+    "frozen_utc": "2026-12-01T11:49:37Z"
+  },
+  "plan_sha256_found": "acde1eb25af67f41d2b3ccb505f7fbdc4b0e10e1af85b4ac52a958ef4e4964e6",
+  "split_check": {
+    "recomputed_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "prior_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "match": true
+  },
+  "cache": {
+    "subjects": 619,
+    "clean_epochs": 17483,
+    "subjects_without_clean_epochs": [],
+    "seconds": 470.4668765068054
+  },
+  "n_train": 495,
+  "n_fold0": 124,
+  "ecg_unusable": {
+    "train": 17,
+    "fold0": 4
+  },
+  "no_clean_eeg": {
+    "train": 0,
+    "fold0": 0
+  },
+  "self_tests": {
+    "lr_warm_end": 1.0,
+    "lr_last": 0.0,
+    "padding_delta": 0.0,
+    "sched_steps_after_overflow": 0,
+    "trainer_120_plus_4": "pass"
+  },
+  "fallback_counts_fold0": {
+    "n_fold0": 124,
+    "A7-CBraMod-ft": {
+      "training_mean": 0
+    }
+  },
+  "foundation_models": {
+    "CBraMod": {
+      "code_licence": "mit",
+      "commit": "b9e961003214326972c567eff390e75b0287e32a",
+      "hf_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+      "weights_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "weights_licence": "apache-2.0 (Hub, verified in step 1)"
+    }
+  },
+  "arm_status": {
+    "A7-CBraMod-ft": "COMPLETE"
+  }
+}

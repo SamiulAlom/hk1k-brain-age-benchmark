@@ -1,0 +1,75 @@
+{
+  "scope": "restricted",
+  "restricted": true,
+  "remaining_seconds": 16363.116962887001,
+  "estimated_seconds": {
+    "full": 164423.42708563642,
+    "restricted": 11495.711790862239
+  },
+  "pilot_rates": {
+    "A4b": {
+      "ig_seconds_per_epoch": 0.23732283737496118,
+      "deletion_seconds_per_epoch": 0.0020197136875026445
+    },
+    "A7-LaBraM-ft": {
+      "ig_seconds_per_epoch": 3.808005912249996,
+      "deletion_seconds_per_epoch": 0.029423593218751876
+    },
+    "A1-G": {
+      "seconds_per_permutation": 0.17856608500005677
+    },
+    "A3-G": {
+      "seconds_per_permutation": 0.41371450899987394
+    }
+  },
+  "clean_epochs": 11719,
+  "assumed_units_per_hour": 1.8,
+  "reserve_seconds": 180,
+  "comparisons": {
+    "A4b_2": {
+      "channels": [
+        "Fz-Cz",
+        "T4-T6"
+      ],
+      "top_increase": 0.2766952014206543,
+      "random_increase": 0.15089881876351166,
+      "difference": 0.12579638265714263,
+      "ci95": [
+        0.08112079654733055,
+        0.17376635320392103
+      ]
+    },
+    "A4b_4": {
+      "channels": [
+        "Fz-Cz",
+        "T4-T6",
+        "Fp2-F4",
+        "P3-O1"
+      ],
+      "top_increase": 0.9589793619740792,
+      "random_increase": 0.4130713999587902,
+      "difference": 0.545907962015289,
+      "ci95": [
+        0.47196053699759377,
+        0.6244859198326582
+      ]
+    },
+    "A4b_6": {
+      "channels": [
+        "Fz-Cz",
+        "T4-T6",
+        "Fp2-F4",
+        "P3-O1",
+        "Cz-Pz",
+        "Fp1-F3"
+      ],
+      "top_increase": 1.2396483764108372,
+      "random_increase": 0.6160349985098406,
+      "difference": 0.6236133779009968,
+      "ci95": [
+        0.5350516467689237,
+        0.7165097995066237
+      ]
+    }
+  }
+}

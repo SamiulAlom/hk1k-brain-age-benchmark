@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.edf
+edf_files.zip
+outputs/final/weights/

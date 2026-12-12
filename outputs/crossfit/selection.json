@@ -1,0 +1,186 @@
+{
+ "status": "COMPLETE",
+ "plan_sha256": "dd2facba5aafbf32d696754f31b9fc4725ef057071550cd545187da17fbfcd9e",
+ "n_children": 495,
+ "dev_oof_mae": {
+  "A7-CBraMod-frozen": 0.8852348206336356,
+  "A7-CBraMod-ft": 0.8125525817015152,
+  "A7-LaBraM-frozen": 0.8728041246055341,
+  "A7-LaBraM-ft": 0.5419513662559343,
+  "A4b": 0.5324399564124466,
+  "A5": 0.8624407895992048,
+  "A6": 0.5930720864333977,
+  "A8": 1.2239567470437502,
+  "A8-Seq": 1.2415103075753173,
+  "A9": 0.5673352271958302,
+  "A1": 0.8113398309072799,
+  "A1-G": 0.6501431466919213,
+  "A1-L": 0.753887813823188,
+  "A2": 1.24402199701605,
+  "A3-G": 0.5895360700800735,
+  "A3-L": 0.7147826023117039,
+  "A6r": 0.8099349693812519,
+  "S_EEG": 0.6689229565254946,
+  "S_all": 0.6435325798261041
+ },
+ "dev_oof_mae_stop_at_best_pass_6_3": {
+  "A4b": 0.8661355789247388,
+  "A5": 0.8844213117875469,
+  "A6": 0.5972203649644635,
+  "A8": 1.4241551650501811,
+  "A8-Seq": 1.263873127611982,
+  "A9": 0.7719308137199793
+ },
+ "d6": "A4b, A5, A6, A8, A8-Seq, A9 from the full-schedule refits (07d)",
+ "shard_plan_sha256": "3aa09b1ec809d0c468382811e6ca5e0386a63f516829fb27de2d7253650cf055",
+ "dev_oof_note": "S_EEG and S_all are optimistic: base predictions are not nested (6.3)",
+ "fallbacks": {
+  "n": 495,
+  "ecg_unusable": 17,
+  "no_clean_eeg": 0,
+  "S_all_returns_S_EEG": 17
+ },
+ "selected": {
+  "D*": "A4b",
+  "F*": "A1-G",
+  "A3-x": "A3-G",
+  "e*": "A7-LaBraM-ft",
+  "best_frozen": "A7-LaBraM-frozen",
+  "A1-x": "A1-G"
+ },
+ "contrasts": {
+  "P1": [
+   "A4b",
+   "A1-G"
+  ],
+  "P2": [
+   "A3-G",
+   "A1-G"
+  ],
+  "P3": [
+   "S_all",
+   "S_EEG"
+  ],
+  "P4": [
+   "A7-LaBraM-ft",
+   "A4b"
+  ]
+ },
+ "stack_coefficients": {
+  "S_EEG": {
+   "columns": [
+    "A5",
+    "A1-L",
+    "A6r"
+   ],
+   "weights": [
+    0.045531531428253495,
+    0.4700563809840576,
+    0.5039887528293493
+   ],
+   "intercept": -0.09624308438074003,
+   "n": 495
+  },
+  "S_all": {
+   "columns": [
+    "A5",
+    "A1-L",
+    "A6r",
+    "A8-Seq",
+    "A2"
+   ],
+   "weights": [
+    0.0620812205464792,
+    0.39021817704668693,
+    0.43237689186957956,
+    0.14869379336034996,
+    0.0034414146263473085
+   ],
+   "intercept": -0.152557449565907,
+   "n": 478
+  }
+ },
+ "precision_table": {
+  "status": "OK",
+  "not_estimable": [],
+  "multiplier_over": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "multiplier": 2.4833816833871505,
+  "n_dev": 495,
+  "n_T": 413,
+  "contrasts": {
+   "P1": {
+    "se": 0.03219509746114851,
+    "half_width": 0.07995271532988035,
+    "difference_80pct_direction": 0.10704879297013237,
+    "p_equivalence_at_zero": 0.4665060167548838
+   },
+   "P2": {
+    "se": 0.021743509360436442,
+    "half_width": 0.05399743287826492,
+    "difference_80pct_direction": 0.07229723204839965,
+    "p_equivalence_at_zero": 0.9656289819882837
+   },
+   "P3": {
+    "se": 0.01274251101850141,
+    "half_width": 0.03164451846370535,
+    "difference_80pct_direction": 0.042368886305912956,
+    "p_equivalence_at_zero": 0.9999999187655608
+   },
+   "P4": {
+    "se": 0.020843286508506212,
+    "half_width": 0.05176183593681484,
+    "difference_80pct_direction": 0.06930398843981751,
+    "p_equivalence_at_zero": 0.9793501643251545
+   }
+  },
+  "note": "Dev-based normal approximation conditional on the selected arms; the P3 row is optimistic (base predictions not nested)"
+ },
+ "residual_quantiles_10_90": {
+  "A1": [
+   -1.367244130136704,
+   1.4150316764511632
+  ],
+  "A1-G": [
+   -1.0658246381643357,
+   0.9487539342612954
+  ],
+  "A1-L": [
+   -1.2848599794320301,
+   1.217017756302394
+  ],
+  "A2": [
+   -1.5396066491717229,
+   2.5099029707183944
+  ],
+  "A3-G": [
+   -0.8198029530812877,
+   1.1096976038028832
+  ],
+  "A3-L": [
+   -1.154356870707637,
+   1.0867233552073685
+  ],
+  "A6r": [
+   -1.2052676393203854,
+   1.2744366834474032
+  ],
+  "A5": [
+   -1.5164899843710518,
+   1.2266481816176211
+  ]
+ },
+ "not_evaluated": {
+  "A4a": "published Res-NN layer sizes and training options are not in the article text"
+ },
+ "inputs": {
+  "neural": "7912ed00e4ce873e47c2d56b0ccf3e34f1e0f4c00246881237c317e2cdba7319",
+  "feat": "bdce1ebacf4110412fcfebaa52433cf979a1ac9149b572e76a5996fe43710183",
+  "neural_full": "d6868fa5306bd28c245e6053f90f971d84a506bb096621727515fffe5eccecb6"
+ },
+ "note": "Development data: conditional on recipe selection, never a performance claim (6.3). No T signal was read."
+}

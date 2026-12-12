@@ -1,0 +1,570 @@
+{
+  "notebook": "08c_hk1k_predict_T_T4.ipynb",
+  "shard": "pred_T",
+  "arms_registered": [],
+  "run_utc": "2026-12-08T11:05:33.071798+00:00",
+  "plan_sha256_expected": "dd2facba5aafbf32d696754f31b9fc4725ef057071550cd545187da17fbfcd9e",
+  "status": "COMPLETE",
+  "arms": {},
+  "resumed_trials": [],
+  "implementation": "nb08c-v1",
+  "scheduler": "final",
+  "implementation_notes": [
+    "9b self-tests not repeated: they need held-out labels; 08a showed save/reload parity (max difference 0.0)"
+  ],
+  "errors": [],
+  "smoke_test": false,
+  "disk": {
+    "before T extraction (3.71 GB + 1 GB)": 245504802816,
+    "before cache": 241793150976,
+    "before consolidation (3.75 GB + 2 GB for weights and temporaries)": 237795647488
+  },
+  "env": {
+    "python": "3.13.16",
+    "cpus": 2,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "gpu": "Tesla T4"
+  },
+  "elapsed_s": 4013.1,
+  "frozen": {
+    "plan": "dd2facba5aafbf32d696754f31b9fc4725ef057071550cd545187da17fbfcd9e",
+    "trial_rows": "b945a0dcc2f74f6799a19c1da5fe14959a0493fb2afad7f7dffb7a6618b18a4c",
+    "manifest_commit": "846f56636b8224addcf0162972edc5aad2ac8384",
+    "frozen_utc": "2026-12-01T11:49:37Z"
+  },
+  "plan_sha256_found": "dd2facba5aafbf32d696754f31b9fc4725ef057071550cd545187da17fbfcd9e",
+  "split_check": {
+    "prior_sha256": "9832002a73957e74da99500f4823d5dbf008a218db6cd652ff85cd392782e7a3",
+    "match": true
+  },
+  "freeze_T_sha256": "b068e7f069fc86d439c8abfadbf37ac5b716af61eb2ae22c2b6793544f52a140",
+  "freeze_T_verified_utc": "2026-12-08T11:47:46.252708+00:00",
+  "fits": {
+    "A7-CBraMod-frozen-recorded__s0": "ok",
+    "A7-CBraMod-frozen-average__s0": "ok",
+    "A7-LaBraM-frozen-recorded__s0": "ok",
+    "A7-LaBraM-frozen-average__s0": "ok",
+    "A4b__s0": "ok",
+    "A5__s0": "ok",
+    "A8__s0": "ok",
+    "A8-Seq__s0": "ok",
+    "A9__s0": "ok",
+    "A6__s0": "ok",
+    "A7-CBraMod-ft__s0": "ok",
+    "A7-LaBraM-ft__s0": "ok",
+    "A4b__s1": "ok",
+    "A5__s1": "ok",
+    "A8__s1": "ok",
+    "A8-Seq__s1": "ok",
+    "A9__s1": "ok",
+    "A6__s1": "ok",
+    "A7-CBraMod-ft__s1": "ok",
+    "A7-LaBraM-ft__s1": "ok",
+    "A4b__s2": "ok",
+    "A5__s2": "ok",
+    "A8__s2": "ok",
+    "A8-Seq__s2": "ok",
+    "A9__s2": "ok",
+    "A6__s2": "ok",
+    "A7-CBraMod-ft__s2": "ok",
+    "A7-LaBraM-ft__s2": "ok",
+    "A4b__s3": "ok",
+    "A5__s3": "ok",
+    "A8__s3": "ok",
+    "A8-Seq__s3": "ok",
+    "A9__s3": "ok",
+    "A6__s3": "ok",
+    "A7-CBraMod-ft__s3": "ok",
+    "A7-LaBraM-ft__s3": "ok",
+    "A4b__s4": "ok",
+    "A5__s4": "ok",
+    "A8__s4": "ok",
+    "A8-Seq__s4": "ok",
+    "A9__s4": "ok",
+    "A6__s4": "ok",
+    "A7-CBraMod-ft__s4": "ok",
+    "A7-LaBraM-ft__s4": "ok",
+    "A5-w0_300__s0": "ok",
+    "A5-w0_300__s1": "ok",
+    "A5-w0_300__s2": "ok",
+    "A5-w0_300__s3": "ok",
+    "A5-w0_300__s4": "ok",
+    "A5-w300_600__s0": "ok",
+    "A5-w300_600__s1": "ok",
+    "A5-w300_600__s2": "ok",
+    "A5-w300_600__s3": "ok",
+    "A5-w300_600__s4": "ok",
+    "A5-w150_450__s0": "ok",
+    "A5-w150_450__s1": "ok",
+    "A5-w150_450__s2": "ok",
+    "A5-w150_450__s3": "ok",
+    "A5-w150_450__s4": "ok",
+    "A0__s0": "ok",
+    "A1__s0": "ok",
+    "A6r__s0": "ok",
+    "A1-G__s0": "ok",
+    "A2__s0": "ok",
+    "A3-G__s0": "ok",
+    "A1-L__s0": "ok",
+    "A3-L__s0": "ok",
+    "A1-L__s1": "ok",
+    "A3-L__s1": "ok",
+    "A1-L__s2": "ok",
+    "A3-L__s2": "ok",
+    "A1-L__s3": "ok",
+    "A3-L__s3": "ok",
+    "A1-L__s4": "ok",
+    "A3-L__s4": "ok",
+    "A1-L-w0_300__s0": "ok",
+    "A1-L-w0_300__s1": "ok",
+    "A1-L-w0_300__s2": "ok",
+    "A1-L-w0_300__s3": "ok",
+    "A1-L-w0_300__s4": "ok",
+    "A1-L-w300_600__s0": "ok",
+    "A1-L-w300_600__s1": "ok",
+    "A1-L-w300_600__s2": "ok",
+    "A1-L-w300_600__s3": "ok",
+    "A1-L-w300_600__s4": "ok",
+    "A1-L-w150_450__s0": "ok",
+    "A1-L-w150_450__s1": "ok",
+    "A1-L-w150_450__s2": "ok",
+    "A1-L-w150_450__s3": "ok",
+    "A1-L-w150_450__s4": "ok"
+  },
+  "pending": [],
+  "fallbacks": {},
+  "d6_sha256": "da08ee4ec97927c4775739f9a532361f1c80aeed2b0670002cd9afb9b6765ba2",
+  "recipes": {
+    "A1-G": {
+      "row": {
+        "row": "gpr-10",
+        "matern_nu": 0.5,
+        "ard": true,
+        "target": "years"
+      },
+      "pass": null,
+      "est_s": 4838.475793078
+    },
+    "A1-L": {
+      "row": {
+        "row": "lgbm-12",
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "min_child_samples": 5,
+        "colsample_bytree": 0.8,
+        "n_estimators": 500
+      },
+      "pass": null,
+      "est_s": 13.954774762000852
+    },
+    "A2": {
+      "row": {
+        "row": "gpr-06",
+        "matern_nu": 1.5,
+        "ard": true,
+        "target": "log1p_years"
+      },
+      "pass": null,
+      "est_s": 199.02752098999918
+    },
+    "A3-G": {
+      "row": {
+        "row": "gpr-03",
+        "matern_nu": 0.5,
+        "ard": true,
+        "target": "log1p_years"
+      },
+      "pass": null,
+      "est_s": 6953.879771661999
+    },
+    "A3-L": {
+      "row": {
+        "row": "lgbm-03",
+        "learning_rate": 0.1,
+        "num_leaves": 7,
+        "min_child_samples": 20,
+        "colsample_bytree": 0.8,
+        "n_estimators": 300
+      },
+      "pass": null,
+      "est_s": 1.5885141620001377
+    },
+    "A4b": {
+      "row": {
+        "row": "cnn_seq-11",
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "augment": "amp_scale_0.8_1.2+shift_0.5s",
+        "target": "log1p_years"
+      },
+      "pass": 30,
+      "est_s": 403.8431309009993
+    },
+    "A5": {
+      "row": {
+        "row": "cnn_seq-04",
+        "lr": 0.003,
+        "weight_decay": 0.05,
+        "augment": "none",
+        "target": "log1p_years"
+      },
+      "pass": 30,
+      "est_s": 506.08093385400207
+    },
+    "A8": {
+      "row": {
+        "row": "cnn_seq-10",
+        "lr": 0.003,
+        "weight_decay": 0.01,
+        "augment": "amp_scale_0.8_1.2+shift_0.5s",
+        "target": "log1p_years"
+      },
+      "pass": 30,
+      "est_s": 353.24797029599995
+    },
+    "A8-Seq": {
+      "row": {
+        "row": "cnn_seq-11",
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "augment": "amp_scale_0.8_1.2+shift_0.5s",
+        "target": "log1p_years"
+      },
+      "pass": 30,
+      "est_s": 149.68708710300143
+    },
+    "A9": {
+      "row": {
+        "row": "cnn_seq-02",
+        "lr": 0.001,
+        "weight_decay": 0.01,
+        "augment": "amp_scale_0.8_1.2+shift_0.5s",
+        "target": "years"
+      },
+      "pass": 30,
+      "est_s": 441.1003683240024
+    },
+    "A6": {
+      "row": {
+        "row": "tcn-01",
+        "lr": 0.000473,
+        "weight_decay": 1e-07,
+        "dropout": 0.0196,
+        "n_blocks": 5,
+        "target": "years"
+      },
+      "pass": 30,
+      "est_s": 1170.5209038390003
+    },
+    "A7-CBraMod-ft": {
+      "row": {
+        "row": "fm_finetune-12",
+        "lr": 0.0001,
+        "layer_decay": 1.0,
+        "warmup_share": 0.05,
+        "unfrozen": "all",
+        "head_lr_ratio": 30
+      },
+      "pass": 3,
+      "est_s": 423.2918677690004
+    },
+    "A7-LaBraM-ft": {
+      "row": {
+        "row": "fm_finetune-12",
+        "lr": 0.0001,
+        "layer_decay": 1.0,
+        "warmup_share": 0.05,
+        "unfrozen": "all",
+        "head_lr_ratio": 30
+      },
+      "pass": 3,
+      "est_s": 589.0578066809994
+    },
+    "A1": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A6r": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A7-CBraMod-frozen": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A7-LaBraM-frozen": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A7-CBraMod-frozen-recorded": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A7-CBraMod-frozen-average": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A7-LaBraM-frozen-recorded": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A7-LaBraM-frozen-average": {
+      "row": {
+        "row": "fixed"
+      },
+      "pass": null,
+      "est_s": 60.0
+    },
+    "A5-w0_300": {
+      "row": {
+        "row": "cnn_seq-04",
+        "lr": 0.003,
+        "weight_decay": 0.05,
+        "augment": "none",
+        "target": "log1p_years"
+      },
+      "pass": 30,
+      "est_s": 506.08093385400207
+    },
+    "A5-w300_600": {
+      "row": {
+        "row": "cnn_seq-04",
+        "lr": 0.003,
+        "weight_decay": 0.05,
+        "augment": "none",
+        "target": "log1p_years"
+      },
+      "pass": 30,
+      "est_s": 506.08093385400207
+    },
+    "A5-w150_450": {
+      "row": {
+        "row": "cnn_seq-04",
+        "lr": 0.003,
+        "weight_decay": 0.05,
+        "augment": "none",
+        "target": "log1p_years"
+      },
+      "pass": 30,
+      "est_s": 506.08093385400207
+    }
+  },
+  "inputs_digest": {
+    "features_dev.csv": "8e8b27a3f4488ef3cb4ac75970a3f8546c8ef412feb356755e31e475ce469739",
+    "subject_qc_dev.csv": "e55a53f4aa3ea6fec17cbea64e8022f1e463c4a9b96f2e58a992269e4e46f648"
+  },
+  "cache": {
+    "subjects": 413,
+    "clean_epochs": 11719,
+    "subjects_without_clean_epochs": [],
+    "seconds": 551.9870238304138
+  },
+  "ecg_usability_disagreements": [],
+  "n_T": 413,
+  "ecg_unusable_T": 19,
+  "no_clean_eeg_T": 0,
+  "qc_T_by_sex_band": {
+    "0|Female": {
+      "n": 27,
+      "ecg_usable": 26,
+      "clean_eeg": 27
+    },
+    "0|Male": {
+      "n": 38,
+      "ecg_usable": 37,
+      "clean_eeg": 38
+    },
+    "1|Female": {
+      "n": 37,
+      "ecg_usable": 34,
+      "clean_eeg": 37
+    },
+    "1|Male": {
+      "n": 34,
+      "ecg_usable": 31,
+      "clean_eeg": 34
+    },
+    "2|Female": {
+      "n": 36,
+      "ecg_usable": 35,
+      "clean_eeg": 36
+    },
+    "2|Male": {
+      "n": 35,
+      "ecg_usable": 34,
+      "clean_eeg": 35
+    },
+    "3|Female": {
+      "n": 27,
+      "ecg_usable": 26,
+      "clean_eeg": 27
+    },
+    "3|Male": {
+      "n": 39,
+      "ecg_usable": 34,
+      "clean_eeg": 39
+    },
+    "4|Female": {
+      "n": 40,
+      "ecg_usable": 40,
+      "clean_eeg": 40
+    },
+    "4|Male": {
+      "n": 31,
+      "ecg_usable": 29,
+      "clean_eeg": 31
+    },
+    "5|Female": {
+      "n": 33,
+      "ecg_usable": 32,
+      "clean_eeg": 33
+    },
+    "5|Male": {
+      "n": 36,
+      "ecg_usable": 36,
+      "clean_eeg": 36
+    }
+  },
+  "foundation_models": {
+    "CBraMod": {
+      "code_licence": "mit",
+      "commit": "b9e961003214326972c567eff390e75b0287e32a",
+      "hf_revision": "500543c7e30bda1b22bfd51a49301b238dee21fd",
+      "weights_sha256": "0792cb808c14e6b7a2bb2ce1dff379bc47bc54c49a779825bdfeb33bf8157178",
+      "weights_licence": "apache-2.0 (Hub, verified in step 1)"
+    },
+    "LaBraM": {
+      "code_licence": "mit",
+      "commit": "c431221e6cfd23dbfa9950e0180682fb322b0548",
+      "weights_blob": "221148b5af403e9178629bb61e94b2e7d89ef172",
+      "weights_sha256": "7c50583826afac76c4ab18f43d958df40496c8229accc09ed6a227c9bb57c37c"
+    }
+  },
+  "fallback_counts_fold0": {
+    "n_fold0": 413,
+    "A7-LaBraM-ft": {
+      "training_mean": 0
+    }
+  },
+  "A9_ecg_scale": 0.20502991762932649,
+  "A6_source": "braindecode 2.1.0 (pinned) BDTCN, 53 filters, kernel 9 (authors' code values); blocks, dropout, lr, wd, target per row",
+  "window_eligible_T": 245,
+  "fallbacks_T": {
+    "n": 413,
+    "no_clean_eeg": 0,
+    "ecg_unusable": 19,
+    "per_arm": {
+      "A1": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A1-G": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A1-L": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A6r": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A4b": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A5": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A6": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A7-CBraMod-frozen": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A7-CBraMod-ft": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A7-LaBraM-frozen": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A7-LaBraM-ft": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "S_EEG": {
+        "training_mean_no_clean_eeg": 0,
+        "n": 413
+      },
+      "A2": {
+        "training_mean_ecg_unusable": 19,
+        "n": 413
+      },
+      "A8": {
+        "training_mean_ecg_unusable": 19,
+        "n": 413
+      },
+      "A8-Seq": {
+        "training_mean_ecg_unusable": 19,
+        "n": 413
+      },
+      "A3-G": {
+        "training_mean_no_clean_eeg": 0,
+        "returns_A1-G_ecg_unusable": 19,
+        "n": 413
+      },
+      "A3-L": {
+        "training_mean_no_clean_eeg": 0,
+        "returns_A1-L_ecg_unusable": 19,
+        "n": 413
+      },
+      "A9": {
+        "training_mean_no_clean_eeg": 0,
+        "returns_A5_ecg_unusable": 19,
+        "n": 413
+      },
+      "S_all": {
+        "training_mean_no_clean_eeg": 0,
+        "returns_S_EEG_ecg_unusable": 19,
+        "n": 413
+      },
+      "A0": {
+        "training_median_all": 413,
+        "n": 413
+      }
+    }
+  },
+  "missing": [],
+  "pred_T_sha256": "ca5a12655e6ffd8a0806413eb669f0235205bee9834fbb3dd874ec3073851f01"
+}
