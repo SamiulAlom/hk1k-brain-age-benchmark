@@ -14,6 +14,10 @@ full hash, subject), newest first, limited to four paths of this study: `analysi
 
 | Date | Commit | Subject |
 |---|---|---|
+| 2026-12-12 12:26:41 +0600 | 640f004148bb3e1fd94c1cf6464abc544d6a274f | project-2 p5: manuscript v2 in Word (new introduction, related work, comparison table, ROC and per-group metrics), two authors, classic Figure 1; proofread 106 applied |
+| 2026-12-12 11:36:42 +0600 | f8b2aefe1247d61e1e03de8057409c7eb4f1d82b | project-2 p5: D9 ROC, per-group metrics and added explanations registered before computing (Codex 103-105 GO) |
+| 2026-12-12 10:57:13 +0600 | 51018e10f2a80d3a726a23012fc6c55ccb879c7e | project-2 p5: paper rewritten after the human's feedback (common metrics, equations, prose, figures, tables); checks 099/100 applied, pack refreshed |
+| 2026-12-12 10:15:17 +0600 | c504c93c550a6d34e446c1db5b1e3105b963ba66 | project-2 p5: D8 additional common metrics registered before computing |
 | 2026-12-12 08:55:51 +0600 | d5925c44422a4840de4ad486aca2134b692a259d | project-2 p5: proofread round 2 applied, submission pack and code-package builder prepared for checkpoint 5 |
 | 2026-12-12 08:33:44 +0600 | f54be91f725d4c07094b5829ef34e22bd3c287cb | project-2 p5: Table S1 states the raised XAI computing limit (D7) and D2-D4 fully; 08d as executed |
 | 2026-12-11 17:06:40 +0600 | ff6a1077b57719362383ae48fe1e227fc1bf7e5b | project-2 p5: PMEA pack after Aibro + proofreader; ready for checkpoint 5 |

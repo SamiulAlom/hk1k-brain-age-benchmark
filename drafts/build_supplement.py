@@ -1,3 +1,4 @@
+import re
 """Build drafts/supplement.md and drafts/tables/T3_compact.md from outputs/.
 
 Every number in the numeric tables (S2-S7, T3_compact) is read from a file in
@@ -325,7 +326,77 @@ for line in out:
     (chunks[cur] if cur else head).append(line)
 assert sorted(chunks) == [f"S{i}" for i in range(1, 9)], sorted(chunks)
 out = head + [l for k in sorted(chunks) for l in chunks[k]]
-(P / "drafts/supplement.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def readable(text):
+    """Reader-facing names, age groups and section numbers; source comments keep the code labels."""
+    import sys
+    sys.path.insert(0, str(P / "notebooks"))
+    from paper_names import FAMILY, NAMES
+    names = {**NAMES, "A4a": "Rebuild of Iyer et al. network", "D*": "EEG ResNet", "F*": "EEG GPR", "e*": "LaBraM, fine-tuned", "A3-x": "EEG+ECG GPR",
+             "A7-CBraMod": "CBraMod", "A7-LaBraM": "LaBraM"}
+    label = re.compile("(?<![\\w-])(" + "|".join(re.escape(k) for k in sorted(names, key=len, reverse=True)) + ")(?![\\w])")
+    sections = [("§4.2–§4.4", "§3.1–§3.5"), ("§5.1–§5.3", "§4.1–§4.5"), ("§1, §2", "§1"), ("§3.1; §3.6 |", "§2.1; §2.7 |"), ("§3.6 (Sample size and precision)", "§2.8"),
+                ("§3.6 (no bias correction)", "§4.5 (no bias correction)"), ("| 9a | Choice of predictors | §3.4", "| 9a | Choice of predictors | §2.4"),
+                ("| 9b | Predictor definitions | §3.3; §3.4", "| 9b | Predictor definitions | §2.3; §2.4"), ("| 12b | Predictor handling | §3.3; §3.4", "| 12b | Predictor handling | §2.3; §2.4; §2.6"),
+                ("| 12e | Performance measures and comparison | §3.6", "| 12e | Performance measures and comparison | §2.7; §2.8"), ("| 14 | Fairness | §3.6; §4.2;", "| 14 | Fairness | §2.8; §3.4;"),
+                ("Not reported beyond age and sex (only variables released with the dataset); §3.1; Table S5", "Main Table 1 (age, sex and recording variables; no others are released); Table S5"),
+                ("| 15 | Model output | §3.6", "| 15 | Model output | §2.7"), ("Declarations (Ethics approval and consent)", "Declarations (Ethics approval and consent)")]
+    moved = {"3.1": "2.1", "3.2": "2.2", "3.3": "2.3", "3.4": "2.5", "3.5": "2.6", "3.6": "2.8", "4.1": "3.1", "5.4": "4.6", "5.5": "5"}
+    lines, table = [], ""
+    for line in text.split("\n"):
+        table = line[9:11] if line.startswith("## Table S") else table
+        parts = re.split(r"(<!--.*?-->)", line)
+        for i in range(0, len(parts), 2):
+            t = parts[i]
+            if table == "S2":
+                for old, new in sections:
+                    t = t.replace(old, new.replace("§", "@"))
+                t = re.sub(r"§(\d\.\d)", lambda m: "@" + moved[m.group(1)], t).replace("@", "§")
+                # the manuscript has a Related work section since 2026-12-12: sections 2-5 moved up by one
+                t = re.sub(r"§([2-5])", lambda m: f"§{int(m.group(1)) + 1}", t).replace("Main Table 1", "Main Table 2")
+                if t.startswith("| 3a |"):
+                    t = t.replace("§1", "§1; §2")
+            t = label.sub(lambda m: names[m.group(1)], t)
+            t = re.sub(r"\bBand (\d)\b", lambda m: f"Age group {int(m.group(1)) + 1}", t)
+            t = t.replace("Bands 0–5 are", "Age groups 1–6 are").replace("Band-weighted", "Group-weighted").replace("band-weighted", "group-weighted").replace("age band", "age group").replace("age-band", "age-group")
+            t = re.sub(r"\barms\b", "models", t); t = re.sub(r"\barm\b", "model", t); t = re.sub(r"\bArms\b", "Models", t); t = re.sub(r"\bArm\b", "Model", t)
+            parts[i] = t
+        lines.append("".join(parts))
+    text = "\n".join(lines)
+    d8 = ("| D8 | 2026-12-12 | Added to the common metrics, for all 20 models: median absolute error, mean error, concordance correlation, share within 1 year, and accuracy, sensitivity, "
+          "specificity, precision, F1 and weighted kappa over the six age groups. Three further values (standard deviation of the error, share within 0.5 years, and accuracy within one neighbouring group) are given only in the released output files. | After test scoring; before any of these values was computed | Readers expect these measures; they are descriptive, "
+          "use the frozen predictions and change no comparison. |")
+    d9 = ("| D9 | 2026-12-12 | Added ROC curves and AUROC at the five age cut points; precision, recall, specificity and F1 for each age group; removal of one frequency band or scalp region at a time from the input of the "
+          "EEG ResNet and fine-tuned LaBraM; SHAP values of the two LightGBM models; and attribution maps for two example epochs chosen by a fixed rule. | After test scoring; before any of these values was computed | "
+          "Readers expect these measures, and the first explanations covered two models only; all are descriptive, use the frozen predictions or weights and change no comparison. |")
+    text = text.replace("EEG GPR (EEG GPR) and EEG ResNet (EEG ResNet) only", "EEG GPR and EEG ResNet only").replace("EEG ResNet and LaBraM, fine-tuned (", "EEG ResNet and fine-tuned LaBraM (").replace("EEG GPR, LaBraM, fine-tuned and EEG+ECG stack", "EEG GPR, fine-tuned LaBraM and EEG+ECG stack")
+    out, seen = [], False
+    for line in text.split("\n"):
+        out.append(line)
+        if line.startswith("| D7 |"):
+            out += [d8, d9]; seen = True
+    assert seen
+    text = "\n".join(out)
+    text = re.sub(r"\brecipe search\b", "hyperparameter search", text).replace("Recipe search", "Hyperparameter search").replace("(continuous age, no thresholds)", "(continuous age; six age groups for the post hoc classification)").replace("qEEG", "quantitative EEG").replace("Eligible children (", "At least ten accepted epochs in every window (")
+    for old, new in (("Model labels follow the main text (Table 1).", "Model names follow the main text (Table 3); Table S9 links them to the labels used in the released code."),
+                     ("and D5 to D7 after it. All entries except D7 were recorded before the test set was scored; D7 concerns only the secondary explainability analysis and was recorded before any attribution result existed.",
+                      "and D5 to D9 after it. D1 to D6 were recorded before the test set was scored. D7 concerns only the secondary explainability analysis and D8 and D9 only added descriptive metrics and explanations; each was recorded before its results existed.")):
+        assert text.count(old) == 1, old
+        text = text.replace(old, new)
+    glossary = ["", "## Table S9. Model names and the labels used in the released code", "", "| Model | Family | Label in code |", "| --- | --- | --- |"]
+    glossary += [f"| {NAMES[k]} | {FAMILY[k]} | {k} |" for k in NAMES]
+    from paper_names import GROUPS
+    more = json.loads((P / "outputs/final/extended_metrics_T.json").read_text(encoding="utf-8"))["arms"]
+    by_group = ["", "## Table S10. Precision, recall, specificity and F1 score in each age group", "", "Post hoc analysis of the test set (n = 413), models in order of MAE.", "",
+                "| Model | Measure | " + " | ".join(f"{g} years" for g in GROUPS) + " |", "| --- | --- |" + " --- |" * 6]
+    for a in sorted(more, key=lambda a: score["secondary"]["per_arm"][a]["MAE"]):
+        for label, k in (("Precision", "precision"), ("Recall", "recall"), ("Specificity", "specificity"), ("F1 score", "f1")):
+            by_group.append(f"| {NAMES[a] if k == 'precision' else ''} | {label} | " + " | ".join(f"{v:.2f}" for v in more[a]["per_group"][k]) + " |")
+    return text.rstrip("\n") + "\n" + "\n".join(glossary + by_group) + "\n"
+
+
+(P / "drafts/supplement.md").write_text(readable("\n".join(out) + "\n"), encoding="utf-8")
 
 # ---------------- compact T3 ----------------
 pa = score["secondary"]["per_arm"]

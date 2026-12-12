@@ -2,7 +2,7 @@
 
 Code, prespecified analysis plan and derived results for the paper of the same title.
 
-Authors: Sadia Afrin, Md Samiul Alom (corresponding), Md Istiak Ahamed, Rukaiya Taha
+Authors: Md Samiul Alom (corresponding), Rukaiya Taha
 
 ## What the study is
 
@@ -21,8 +21,8 @@ this repository. Per-child tables are keyed by the file codes of the public rele
 
 | Path | What it holds |
 |---|---|
-| `analysis_plan.md` | The analysis plan with its deviations D1 to D7, unedited |
-| `design/freeze/` | Freeze manifest and plan hashes, the table of tuning trials, deviations D5 to D7, the scoring-attempt ledger |
+| `analysis_plan.md` | The analysis plan with its deviations D1 to D9, unedited |
+| `design/freeze/` | Freeze manifest and plan hashes, the table of tuning trials, deviations D5 to D9, the scoring-attempt ledger |
 | `COMMIT_LOG.md` | Dates, hashes and subjects of the commits that touched the plan, notebooks and final outputs. The hashes belong to the private working repository |
 | `NOTEBOOK_HASHES.csv` | For each notebook: when the reported run started, the SHA-256 of the file that ran, and where that file is |
 | `notebooks/*.ipynb` | The analysis notebooks, without saved cell outputs |
@@ -30,14 +30,19 @@ this repository. Per-child tables are keyed by the file codes of the public rele
 | `notebooks/build_*.py` | Scripts that generate notebooks 06 to 09 |
 | `notebooks/feat_models.py`, `select_functions.py`, `score_functions.py` | Feature models, model selection, and test statistics |
 | `notebooks/launch_08d.py` | Launcher that registers a scoring attempt and audits it |
-| `notebooks/results_figs.py`, `results_figs_xai.py` | Result tables and figures from the saved outputs |
+| `notebooks/common_metrics.py`, `extended_metrics.py` | Added descriptive metrics (deviations D8 and D9) |
+| `notebooks/build_11_12.py` | Generates notebook 11, and notebook 12 for the added explanations of D9 |
+| `notebooks/paper_tables.py`, `paper_figs.py`, `paper_names.py` | Tables 2 to 7 and the result figures of the paper, and the model names |
+| `notebooks/results_figs.py`, `results_figs_xai.py` | Earlier versions of the result tables and figures |
 | `drafts/build_supplement.py` | Builds the supplementary tables from the saved outputs |
-| `drafts/tables/` | Result tables T1 to T3 |
-| `figures/` | Figure 1 (draw.io source, PDF, PNG, generator) and the result figures in `figures/results/` |
+| `drafts/tables/` | Tables M0 to M5 and M7 of the paper, M6 of the supplement, and the earlier tables T1 to T3 |
+| `figures/` | Figures 1 to 3 (source, PDF, PNG) and the result figures in `figures/results/` |
 | `outputs/final/FREEZE_T.json` | Hashes of every frozen input, written before any test signal was opened |
 | `outputs/final/weights_manifest_*.json` | SHA-256 of every fitted model |
 | `outputs/final/pred_T.csv`, `score_T.json` | Test predictions per child, and all test results |
 | `outputs/crossfit/`, `outputs/search/`, `outputs/bench/`, `outputs/g0/` | Development results: cross-fit, model selection, tuning, first benchmark step, features and split |
+| `outputs/final/common_metrics_T.json` | Added descriptive metrics for all 20 models |
+| `outputs/final/extended_metrics_T.json` | ROC curves, areas under the curve and metrics per age group |
 | `outputs/xai/` | Explainability results |
 | `outputs/MANIFEST.md` | Which notebook made each output file. It also lists files that are not shipped here |
 
@@ -67,17 +72,22 @@ downloaded by the notebooks from pinned versions and are not included.
 | 8 | `08c_hk1k_predict_T_T4` | Freezes all inputs, then predicts the test children |
 | 9 | `08d_hk1k_score_T_CPU` | Scores the test set once |
 | 10 | `09_hk1k_xai_T4` | Permutation importance, integrated gradients and the deletion test |
-| 11 | `results_figs.py`, `results_figs_xai.py`, `build_supplement.py` | Tables, figures and supplement |
+| 11 | `10_common_metrics_CPU` | Added descriptive metrics from the saved test predictions |
+| 11 | `11_extended_metrics_CPU` | ROC curves and metrics per age group from the same predictions |
+| 12 | `paper_tables.py`, `paper_figs.py`, `build_supplement.py` | Tables, figures and supplement |
 
 Notebook 04 (a planned neural check) was never run, and 01 belongs to an earlier study on another dataset. Neither is
 included.
 
-**Without the raw data.** Step 11 needs only the files in this repository and NumPy, pandas and Matplotlib. From the
+Part B of deviation D9 (removal of bands and regions, SHAP values and example maps; notebook 12) is in progress. Its
+notebook and outputs will be added here.
+
+**Without the raw data.** Step 12 needs only the files in this repository and NumPy, pandas and Matplotlib. From the
 repository root:
 
 ```
-python notebooks/results_figs.py
-python notebooks/results_figs_xai.py
+python notebooks/paper_tables.py
+python notebooks/paper_figs.py
 python drafts/build_supplement.py
 ```
 
@@ -94,28 +104,31 @@ notebooks 06 to 08 lists the inputs; for 09 they are in the `launch` entry of th
 - `launch_08d.py` and the run commands in the notebooks call `scripts/colab-run.mjs`, a job runner that is not included.
   The notebooks can be opened in Colab directly instead.
 
-`figures/fig1_benchmark_design_gen.py` reads icon files from Tabler Icons 3.50.0 (MIT licence) through a folder path set
+`figures/fig123_v2_gen.py` reads icon files from Tabler Icons 3.50.0 (MIT licence) through a folder path set
 near the top of that script and of `toni_draw.py`. Change both paths to your own copy of the icons.
 
 ## Which output gives which table or figure
 
 | Item in the paper | Made by | Source |
 |---|---|---|
-| Table 1, common metrics | `results_figs.py` (`drafts/tables/T1.*`) | `outputs/final/score_T.json` |
-| Table 2, primary contrasts | `results_figs.py` (`drafts/tables/T2.*`) | `outputs/final/score_T.json` |
-| Table 3, secondary outcomes | `build_supplement.py` (`drafts/tables/T3_compact.md`) | `outputs/final/score_T.json` |
-| Figure 1, benchmark design | `figures/fig1_benchmark_design_gen.py` | Drawing, no results |
-| Figures 2 and 3, predicted against released age and Bland-Altman | `results_figs.py` (`figures/results/R1`, `R2`) | `outputs/final/figdata_T_common.csv` |
-| Figure 4, primary contrasts | `results_figs.py` (`figures/results/R3`) | `outputs/final/score_T.json` |
-| Figure 5, MAE and rank sets | `results_figs.py` (`figures/results/R4`) | `outputs/final/score_T.json` |
-| Figure 6, attributions | `results_figs_xai.py` (`figures/results/R5_xai`) | `outputs/xai/` |
+| Table 1, earlier studies | written by hand (`drafts/tables/M0_studies.md`) | The cited papers |
+| Table 2, cohort | `paper_tables.py` (`M1.md`) | `outputs/g0/` |
+| Table 3, models and settings | `paper_tables.py` (`M2.md`) | `design/freeze/trial_rows.json`, `outputs/search/` |
+| Tables 4 and 5, accuracy and age-group classification | `paper_tables.py` (`M3.md`, `M4.md`) | `outputs/final/score_T.json`, `common_metrics_T.json` |
+| Table 6, area under the ROC curve | `paper_tables.py` (`M7.md`) | `outputs/final/extended_metrics_T.json` |
+| Table 7, main comparisons | `paper_tables.py` (`M5.md`) | `outputs/final/score_T.json` |
+| Figure 1, design | `figures/fig1_design_v4.py` | `outputs/g0/split.csv` |
+| Figures 2 and 3, preprocessing, architectures | `figures/fig123_v2_gen.py` | Drawings, no results |
+| Figures 4 to 11 | `paper_figs.py` (`figures/results/P1` to `P8`) | `outputs/final/`, `outputs/xai/` |
 | Tables S1 and S2, deviations and TRIPOD+AI checklist | `build_supplement.py` | Text, from `analysis_plan.md` section 10 |
 | Table S3, tuning of the foundation encoders | `build_supplement.py` | `outputs/search/` |
 | Table S4, development error under both stopping rules | `build_supplement.py` | `outputs/crossfit/` |
 | Table S5, fallback predictions | `build_supplement.py` | `outputs/final/pred_T_record.json`, `subject_qc_T.csv` |
 | Table S6, projected and realised precision | `build_supplement.py` | `outputs/crossfit/selection.json`, `outputs/final/score_T.json` |
 | Table S7, interval coverage | `build_supplement.py` | `outputs/final/score_T.json` |
+| Table S9, model names and code labels | `build_supplement.py` | `notebooks/paper_names.py` |
 | Table S8, secondary outcomes, long form | `build_supplement.py` | `outputs/final/score_T.json`, `outputs/g0/split.csv` |
+| Table S10, metrics per age group | `build_supplement.py` | `outputs/final/extended_metrics_T.json` |
 
 ## Notes on the files
 

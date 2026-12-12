@@ -11,6 +11,8 @@
 | crossfit/oof_neural_full.csv | 07d_hk1k_crossfit_full_T4.ipynb | Final | held-out Dev predictions, folds 1-4, one row per child (selection and precision only, never a claim) |
 | crossfit/selection.json | 07c_hk1k_select_CPU.ipynb | 1 | D*, F*, x, e*, stack coefficients, precision table and residual quantiles from Dev folds 1-4 |
 | final/FREEZE_T.json | 08c_hk1k_predict_T_T4.ipynb | 4c Freeze | hashes of every frozen input, written before any T signal was opened |
+| final/common_metrics_T.json | 10_common_metrics_CPU.ipynb | 1 | additional common metrics on the frozen test predictions (D8) |
+| final/extended_metrics_T.json | 11_extended_metrics_CPU.ipynb | 1 | ROC curves, AUROC and per-group metrics on the frozen test predictions (D9) |
 | final/figdata_T_common.csv | 08d_hk1k_score_T_CPU.ipynb | 3 Scoring | predicted vs true and Bland-Altman figure data for D*, F*, e*, S_all (D5.1) |
 | final/final_feat.json | 08b_hk1k_final_feat_CPU.ipynb | every cell | final Dev fits, final_feat: status, recipes, seeds, fitted-object hashes |
 | final/final_neural.json | 08a_hk1k_final_neural_T4.ipynb | every cell | final Dev fits, final_neural: status, recipes, seeds, weight hashes |
